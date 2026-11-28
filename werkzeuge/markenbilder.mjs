@@ -1,16 +1,6 @@
-// Zeichnet Vorschaubild, Favicon und Touch-Icon.
-// Die Schrift wird in Pfade gewandelt, damit das Ergebnis auf jeder Maschine gleich aussieht.
-// Läuft nur bei Bedarf: npm run markenbilder. Die gezeichnete Marke ersetzt die gesetzte später.
-import { readFileSync } from 'node:fs';
-import opentype from 'opentype.js';
+// Zeichnet Vorschaubild, Favicon und Touch-Icon aus den Karten und dem Zeichen.
+// Läuft nur bei Bedarf: npm run markenbilder.
 import sharp from 'sharp';
-
-const lade = (datei) => opentype.parse(new Uint8Array(readFileSync(new URL(`./schriften/${datei}`, import.meta.url))).buffer);
-const titel = lade('bricolage-grotesque-latin-600-normal.woff');
-
-const TINTE = '#103f32';
-const PAPIER = '#f4ebd5';
-const GOLD = '#ffb319';
 
 // Vorschaubild 1200 auf 630: die Titelkarte auf dem grünen Tisch, daneben zwei Karten des Decks.
 {
@@ -29,19 +19,15 @@ const GOLD = '#ffb319';
     .toFile('public/vorschau.jpg');
 }
 
-// Favicon und Touch-Icon: das «b» mit dem goldenen Band.
+// Favicon und Touch-Icon: die obere Schwalbe aus dem Zeichen, angeschnitten auf dem grünen Tisch.
+// Der Ausschnitt ist so gewählt, dass Kopf und Flügel auch in 16 Pixeln noch lesbar sind.
 for (const [datei, kante] of [['favicon.png', 96], ['apple-touch-icon.png', 180]]) {
-  const groesse = kante * 0.78;
-  const bBreite = titel.getAdvanceWidth('b', groesse);
-  const band = { w: 0.36 * groesse, h: 0.085 * groesse };
-  const x = (kante - bBreite - 0.06 * groesse - band.w) / 2;
-  const b = titel.getPath('b', x, kante * 0.74, groesse);
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${kante}" height="${kante}">
-    <rect width="${kante}" height="${kante}" fill="${TINTE}"/>
-    <path fill="${PAPIER}" d="${b.toPathData(2)}"/>
-    <rect fill="${GOLD}" x="${x + bBreite + 0.06 * groesse}" y="${kante * 0.74 - 0.3 * groesse}" width="${band.w}" height="${band.h}"/>
-  </svg>`;
-  await sharp(Buffer.from(svg)).png().toFile(`public/${datei}`);
+  const schwalbe = await sharp('src/assets/marke/briv-io-zeichen.png').extract({ left: 20, top: 0, width: 400, height: 400 }).resize(kante, kante).toBuffer();
+  await sharp({ create: { width: kante, height: kante, channels: 4, background: '#103f32' } })
+    .composite([{ input: schwalbe }])
+    .flatten({ background: '#103f32' })
+    .png()
+    .toFile(`public/${datei}`);
 }
 
 console.log('✓ Markenbilder: vorschau.jpg, favicon.png, apple-touch-icon.png');
