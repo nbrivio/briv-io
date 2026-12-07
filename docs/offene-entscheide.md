@@ -5,8 +5,8 @@ Was vor dem Livegang entschieden oder geliefert sein muss. Erledigtes wandert na
 ## Inhalte
 
 1. **a—real und Versed Academy:** je Titel, ein Satz zum Zweck, die Frage dahinter, ein kurzer Beschrieb, Art und Stand. Bis dahin sind beide angekündigt.
-2. **Stand jedes Kapitels bestätigen.** Gesetzt ist: ryse «Live», mietblick «In Arbeit», Gwunderfink «Experiment», Sie&Er Dessous und Apérozauber «In Arbeit».
-3. **Adressen der Projekte.** Verlinkt ist bisher nur mietblick. Für ryse, Gwunderfink, Sie&Er Dessous und Apérozauber fehlt die bestätigte Adresse.
+2. **Stand jedes Kapitels bestätigen.** Gesetzt ist: ryse «Live», mietblick «In Arbeit», Sie&Er Dessous «Live», Gwunderfink «Experiment», Apérozauber «In Arbeit».
+3. **Adressen der Projekte.** Verlinkt sind bisher mietblick und Sie&Er Dessous. Für ryse, Gwunderfink und Apérozauber fehlt die bestätigte Adresse.
 4. **Alle Texte gegenlesen** und `freigegeben` in `inhalt/projekte.json` und `inhalt/texte.json` auf `true` setzen.
 5. **Kapitelseiten vertiefen.** Sie tragen heute Frage, Beschrieb und Schild. Für die Suche lohnt je Kapitel ein zweiter und dritter Takt (was auf dem Spiel stand, was sich geändert hat), sobald Bilder da sind.
 

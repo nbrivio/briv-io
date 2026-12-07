@@ -62,14 +62,15 @@
       "name": "Sie&Er Dessous",
       "bereit": true,
       "art": "Website",
-      "status": "In Arbeit",
+      "status": "Live",
       "feld": "burgund",
       "titel": "Gefühl vor *Produkt*",
       "zweck": "Markenauftritt für ein Fachgeschäft in Amriswil, der in den Laden führt statt in einen Warenkorb.",
       "frage": "Was wäre, wenn eine Website einen Zustand verkauft statt ein Sortiment?",
       "beschrieb": "Grosse ruhige Sätze, Bilder, die am Satz vorbeiziehen, und ein gezeichneter Lageplan statt einer eingebetteten Karte. Ohne Tracker, ohne Cookies, ohne Formular.",
       "seitentitel": "Sie&Er Dessous: Website für ein Fachgeschäft",
-      "beschreibung": "Markenauftritt für das Fachgeschäft Sie&Er Dessous in Amriswil: ruhig, schnell und ohne Tracker. Eine Website von briv—io."
+      "beschreibung": "Markenauftritt für das Fachgeschäft Sie&Er Dessous in Amriswil: ruhig, schnell und ohne Tracker. Eine Website von briv—io.",
+      "adresse": "https://www.sieunder-dessous.ch"
     },
     {
       "id": "aperozauber",
