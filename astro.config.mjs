@@ -10,7 +10,7 @@ const base = process.env.SITE_PFAD ?? '/';
 // Letzte inhaltliche Änderung je Seite, aus der Versionsgeschichte der Dateien, aus denen sie entsteht.
 // So steht in der Sitemap ein ehrliches Datum und nicht der Tag des Neubaus.
 const quellen = {
-  '/': ['inhalt/texte.json', 'inhalt/projekte.json', 'src/pages/index.astro'],
+  '/': ['inhalt/texte.json', 'inhalt/karten.json', 'inhalt/projekte.json', 'src/pages/index.astro'],
   '/impressum/': ['inhalt/texte.json', 'inhalt/studio.json', 'src/pages/[recht].astro'],
   '/datenschutz/': ['inhalt/texte.json', 'src/pages/[recht].astro'],
 };
@@ -31,14 +31,14 @@ export default defineConfig({
   base,
   output: 'static',
   trailingSlash: 'always',
-  build: { format: 'directory' },
+  build: { format: 'directory', inlineStylesheets: 'always' },
   markdown: { syntaxHighlight: false },
   integrations: [sitemap({ serialize: (eintrag) => ({ ...eintrag, lastmod: geaendert(eintrag.url) }) })],
   security: {
     // GitHub Pages erlaubt keine eigenen Server-Kopfzeilen, deshalb als Meta-Angabe.
     // Stile und Skripte werden beim Bau mit Prüfsummen eingetragen. Die Seite spricht mit keinem Server.
     csp: {
-      directives: ["default-src 'none'", "img-src 'self' data:", "font-src 'self'", "manifest-src 'self'", "base-uri 'self'", "form-action 'none'"],
+      directives: ["default-src 'none'", "img-src 'self' data:", "media-src 'self'", "font-src 'self'", "manifest-src 'self'", "base-uri 'self'", "form-action 'none'"],
     },
   },
 });

@@ -125,15 +125,6 @@
     height: var(--kopf-h);
     padding: 1rem var(--rand) 0;
   }
-  .kopf.fest {
-    position: fixed;
-    inset: 0 0 auto;
-    z-index: 20;
-    pointer-events: none;
-  }
-  .kopf.fest > * {
-    pointer-events: auto;
-  }
   .kopf-marke {
     display: block;
     min-height: 44px;

@@ -4,11 +4,13 @@ import zeichen from '../assets/marke/briv-io-zeichen.png';
 import { studio } from '../inhalt/studio.js';
 import { pfad } from '../inhalt/pfad.js';
 
-const { fest = false } = Astro.props;
+// Auf der Startseite steht der Claim im Kopf und ist zugleich ihre Überschrift.
+const { claim = false } = Astro.props;
 ---
 
-<header class:list={['kopf', { fest }]}>
+<header class:list={['kopf', { 'mit-claim': claim }]}>
   <a class="kopf-marke" href={pfad('/')}>
-    <Image class="zeichen" src={zeichen} alt={`${studio.name}, zur Startseite`} widths={[200, 400]} sizes="(max-width: 700px) 104px, 132px" loading="eager" />
+    <Image class="zeichen" src={zeichen} alt={`${studio.name}, zur Startseite`} widths={[200, 400]} sizes="(max-width: 700px) 120px, 172px" loading="eager" />
   </a>
+  {claim && <h1><span class="verborgen">{studio.name}: </span><span lang="en">{studio.claim}</span></h1>}
 </header>

@@ -110,7 +110,7 @@ const graph = {
     <meta property="og:image" content={vorschau} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={`Titelkarte von ${studio.name}: «The Curiosity Deck», darunter «${studio.claim}»`} />
+    <meta property="og:image:alt" content={`Drei Projektkarten von ${studio.name}: ryse, Gwunderfink und Sie&Er Dessous`} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={seitentitel} />
     <meta name="twitter:description" content={beschreibung} />
@@ -119,7 +119,7 @@ const graph = {
   </head>
   <body>
     <a class="sprung" href="#inhalt">Zum Inhalt springen</a>
-    <Kopf fest={start} />
+    <Kopf claim={start} />
     <main id="inhalt">
       <slot />
     </main>
@@ -128,5 +128,5 @@ const graph = {
 </html>
 
 <script>
-  import '../skripte/deck.js';
+  import '../skripte/karten.js';
 </script>

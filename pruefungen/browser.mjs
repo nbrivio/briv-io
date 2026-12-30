@@ -1,6 +1,6 @@
 // Durchlauf im echten Browser: jede Seite auf fünf Breiten, ohne Überlauf, ohne Fehler in der Konsole
 // (dort melden sich auch Verstösse gegen die Content Security Policy), dazu die Prüfung nach WCAG 2.2 AA
-// und ein Tastaturdurchlauf mit sichtbarem Fokus. Dann das Deck selbst und jede Seite ohne JavaScript.
+// und ein Tastaturdurchlauf mit sichtbarem Fokus. Dann die Projektkarten und jede Seite ohne JavaScript.
 import { relative } from 'node:path';
 import { chromium } from 'playwright-core';
 import { AxeBuilder } from '@axe-core/playwright';
@@ -103,67 +103,46 @@ for (const seite of seiten) {
   }
 }
 
-// Deck: Am Ende des Scrollwegs liegen alle Karten sichtbar auf dem Tisch, und nichts läuft über.
-for (const [name, width, height] of [breiten[0], breiten[1], breiten[3]]) {
-  const ort = `Deck (${name})`;
-  const kontext = await browser.newContext({ viewport: { width, height }, reducedMotion: 'reduce' });
+// Karten: Die Pointe spielt beim Darüberfahren, ein Klick wendet, Escape legt zurück, das Zeichen mischt.
+for (const [name, width, height] of [breiten[0], breiten[1], breiten[2], breiten[3]]) {
+  const ort = `Karten (${name})`;
+  const kontext = await browser.newContext({ viewport: { width, height } });
   const fenster = await kontext.newPage();
   fenster.on('pageerror', (fehler) => b.melde(ort, `Skriptfehler: ${fehler.message}`));
+  fenster.on('console', (meldung) => meldung.type() === 'error' && b.melde(ort, `Konsole: ${meldung.text()}`));
   await fenster.goto(`${adresse}/`, { waitUntil: 'networkidle' });
-  const amAnfang = await fenster.evaluate(() => [...document.querySelectorAll('.karte')].filter((k) => getComputedStyle(k).visibility === 'visible').length);
-  if (amAnfang !== 1) b.melde(ort, `am Anfang liegen ${amAnfang} Karten statt einer`);
-  await fenster.evaluate(() => {
-    const deck = document.querySelector('.deck');
-    scrollTo(0, deck.offsetTop + deck.offsetHeight - innerHeight);
-  });
-  await fenster.waitForTimeout(400);
-  const draussen = await fenster.evaluate(() =>
-    [...document.querySelectorAll('.karte')].filter((k) => {
-      const r = k.getBoundingClientRect();
-      return getComputedStyle(k).visibility !== 'visible' || r.left < -2 || r.top < -2 || r.right > innerWidth + 2 || r.bottom > innerHeight + 2;
-    }).length,
-  );
-  if (draussen > 0) b.melde(ort, `${draussen} Karten liegen am Ende nicht ganz auf dem Tisch`);
-  // Wenden: Ein Klick dreht eine Projektkarte und holt sie in die Mitte, Escape legt sie zurück.
-  const erste = fenster.locator('.karte .vorn').first();
-  await erste.click();
-  await fenster.waitForTimeout(300);
-  const offen = await fenster.evaluate(() => {
-    const karte = document.querySelector('.karte.gewendet');
-    if (!karte) return null;
-    const r = karte.getBoundingClientRect();
-    const verweis = karte.querySelector('.hinten a');
-    return { mitte: Math.abs(r.left + r.width / 2 - innerWidth / 2) < 4, im: r.top >= -2 && r.bottom <= innerHeight + 2, fokus: karte.querySelector('.hinten').contains(document.activeElement), verweis: Boolean(verweis) };
-  });
-  if (!offen) b.melde(ort, 'ein Klick wendet die Karte nicht');
-  else {
-    if (!offen.mitte || !offen.im) b.melde(ort, 'die gewendete Karte liegt nicht ganz in der Mitte des Schirms');
-    if (!offen.fokus) b.melde(ort, 'der Fokus liegt nach dem Wenden nicht auf der Rückseite');
-    const zuViel = await fenster.evaluate(() => {
-      const h = document.querySelector('.karte.gewendet .hinten');
-      const knoepfe = h.querySelector('.h-knoepfe').getBoundingClientRect();
-      const letzter = [...h.querySelectorAll('.h-was, .h-gemacht, .h-stand')].at(-1).getBoundingClientRect();
-      return letzter.bottom > knoepfe.top + 1;
+  for (const karte of await fenster.locator('.karte').all()) {
+    const wer = await karte.locator('h2').textContent();
+    await karte.scrollIntoViewIfNeeded();
+    await karte.hover({ position: { x: 60, y: 60 } });
+    const spielt = await fenster.waitForFunction((k) => k.classList.contains('an') && [...k.querySelectorAll('.buehne img')].every((i) => i.naturalWidth > 0), await karte.elementHandle(), { timeout: 5000 }).catch(() => null);
+    if (!spielt) b.melde(ort, `die Pointe startet nicht: ${wer}`);
+    await karte.locator('.vorn').click({ position: { x: 60, y: 60 } });
+    await fenster.waitForTimeout(800);
+    const offen = await karte.evaluate((k) => {
+      const h = k.querySelector('.hinten');
+      const unten = h.querySelector('.zurueck').getBoundingClientRect().top;
+      return { gewendet: k.classList.contains('gewendet'), fokus: h.contains(document.activeElement), voll: h.querySelector('.stand').getBoundingClientRect().bottom > unten };
     });
-    if (zuViel) b.melde(ort, 'der Text der Rückseite läuft in die Knöpfe');
+    if (!offen.gewendet) b.melde(ort, `ein Klick wendet die Karte nicht: ${wer}`);
+    if (!offen.fokus) b.melde(ort, `der Fokus liegt nach dem Wenden nicht auf der Rückseite: ${wer}`);
+    if (offen.voll) b.melde(ort, `der Text der Rückseite läuft in die Knöpfe: ${wer}`);
+    await fenster.keyboard.press('Escape');
+    if ((await fenster.locator('.karte.gewendet').count()) > 0) b.melde(ort, `Escape legt die Karte nicht zurück: ${wer}`);
   }
-  await fenster.keyboard.press('Escape');
-  await fenster.waitForTimeout(200);
-  if ((await fenster.locator('.karte.gewendet').count()) > 0) b.melde(ort, 'Escape legt die gewendete Karte nicht zurück');
   // Zugabe: Wer am Ende dreimal weiterscrollt, bekommt noch eine Karte. Vorher ist sie nicht da.
   if (await fenster.locator('.zugabe').isVisible()) b.melde(ort, 'die Zugabe liegt schon vor dem Weiterscrollen da');
-  // Der erste Druck bringt die Seite sicher ans Ende, die nächsten drei zählen als Versuche.
+  await fenster.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
   for (let i = 0; i < 4; i += 1) {
     await fenster.keyboard.press('End');
     await fenster.waitForTimeout(500);
   }
   if (!(await fenster.locator('.zugabe').isVisible())) b.melde(ort, 'die Zugabe kommt nach dreimal Weiterscrollen nicht');
-  // Mischen: Ein Klick auf das Zeichen legt die Karten neu aus, und keine fällt vom Tisch.
-  const davor = await fenster.evaluate(() => [...document.querySelectorAll('.karte')].map((k) => k.style.transform).join('|'));
+  await fenster.keyboard.press('Escape');
+  const folge = () => fenster.evaluate(() => [...document.querySelectorAll('.karte')].map((k) => k.className.match(/k-[a-z-]+/)[0]).join(' '));
+  const davor = await folge();
   await fenster.locator('.kopf-marke').click();
-  await fenster.waitForTimeout(400);
-  const danach = await fenster.evaluate(() => [...document.querySelectorAll('.karte')].map((k) => k.style.transform).join('|'));
-  if (davor === danach) b.melde(ort, 'ein Klick auf das Zeichen mischt die Karten nicht');
+  if (davor === (await folge())) b.melde(ort, 'ein Klick auf das Zeichen mischt die Karten nicht');
   await kontext.close();
 }
 

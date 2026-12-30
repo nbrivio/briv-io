@@ -15,7 +15,19 @@
   {"text": "rot", "grund": "papier", "mindestens": 4.5, "wofuer": "Verweis und Fokusrahmen auf dem Blatt"},
   {"text": "schiefer", "grund": "papier", "mindestens": 7, "wofuer": "leise Angaben auf dem Blatt"},
   {"text": "tinte", "grund": "gold", "mindestens": 7, "wofuer": "markierter Text"},
-  {"text": "creme", "grund": "gruen", "mindestens": 7, "wofuer": "Leiste und Fuss auf dem Tisch"},
-  {"text": "gelb", "grund": "gruen", "mindestens": 4.5, "wofuer": "Band, Fokusrahmen auf dem Tisch"},
-  {"text": "creme", "grund": "umriss", "mindestens": 7, "wofuer": "Text am dunklen Tischrand"}
+  {"text": "creme", "grund": "nacht", "mindestens": 7, "wofuer": "Claim und Fuss auf der Startseite"},
+  {"text": "gelb", "grund": "nacht", "mindestens": 4.5, "wofuer": "Fokusrahmen auf der Startseite"},
+  {"text": "nacht", "grund": "gelb", "mindestens": 7, "wofuer": "Zugabe"},
+  {"text": "weiss", "grund": "karte-ryse", "mindestens": 4.5, "wofuer": "Rückseite ryse"},
+  {"text": "weiss", "grund": "karte-aperozauber", "mindestens": 4.5, "wofuer": "Rückseite aperozauber"},
+  {"text": "weiss", "grund": "karte-mietblick", "mindestens": 4.5, "wofuer": "Rückseite mietblick"},
+  {"text": "weiss", "grund": "karte-gwunderfink", "mindestens": 4.5, "wofuer": "Rückseite gwunderfink"},
+  {"text": "weiss", "grund": "karte-a-real", "mindestens": 4.5, "wofuer": "Rückseite a-real"},
+  {"text": "weiss", "grund": "karte-sieunder", "mindestens": 4.5, "wofuer": "Rückseite sieunder"},
+  {"text": "gelb", "grund": "karte-ryse", "mindestens": 3, "wofuer": "Fokusrahmen auf der Rückseite ryse"},
+  {"text": "gelb", "grund": "karte-aperozauber", "mindestens": 3, "wofuer": "Fokusrahmen auf der Rückseite aperozauber"},
+  {"text": "gelb", "grund": "karte-mietblick", "mindestens": 3, "wofuer": "Fokusrahmen auf der Rückseite mietblick"},
+  {"text": "gelb", "grund": "karte-gwunderfink", "mindestens": 3, "wofuer": "Fokusrahmen auf der Rückseite gwunderfink"},
+  {"text": "gelb", "grund": "karte-a-real", "mindestens": 3, "wofuer": "Fokusrahmen auf der Rückseite a-real"},
+  {"text": "gelb", "grund": "karte-sieunder", "mindestens": 3, "wofuer": "Fokusrahmen auf der Rückseite sieunder"}
 ]

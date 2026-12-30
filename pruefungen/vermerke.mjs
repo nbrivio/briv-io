@@ -7,7 +7,7 @@ import { dateien, bericht } from './dateien.mjs';
 const verschoben = ['pynhqr', 'naguebcvp', 'pungtcg', 'bcranv', 'pbcvybg', 'zvqwbhearl', 'trarengrq jvgu', 'trarengrq ol', 'pb-nhguberq-ol', 'xv-trarevreg', 'nqbor vyyhfgengbe'];
 const woerter = verschoben.map((w) => w.replace(/[a-z]/g, (z) => String.fromCharCode(((z.charCodeAt(0) - 84) % 26) + 97)));
 const muster = new RegExp(woerter.join('|'), 'i');
-const binaer = /\.(woff2|webp|avif|png|jpe?g|ico)$/;
+const binaer = /\.(woff2|webp|avif|png|jpe?g|ico|mp4)$/;
 
 const b = bericht('Werkzeug-Vermerke');
 const git = (...argumente) => execFileSync('git', argumente, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });

@@ -1,0 +1,37 @@
+---
+// Was auf einer Karte passiert, wenn jemand darüberfährt. Jede Karte hat ihre eigene kleine Pointe.
+// Die Bühne liegt in einem <template>: Ihre Bilder laden erst, wenn jemand die Seite benutzt.
+import { Image } from 'astro:assets';
+import app from '../assets/karten/ryse-app.webp';
+import fernglas from '../assets/karten/fink-fernglas.webp';
+import landkarte from '../assets/karten/fink-karte.webp';
+import wink from '../assets/karten/fink-wink.webp';
+import laden from '../assets/karten/sieunder-2.webp';
+import flur from '../assets/karten/a-real.mp4?url';
+import mietshaus from '../assets/karten/mietblick.mp4?url';
+
+const { id } = Astro.props;
+const platten = Object.values(import.meta.glob('../assets/karten/aperozauber-*.webp', { eager: true, import: 'default' }));
+---
+
+<template class="vorrat">
+  <span class="buehne" aria-hidden="true">
+    {id === 'ryse' && (
+      <>
+        {Array.from({ length: 8 }, () => <i class="zettel" />)}
+        <span class="telefon"><Image src={app} alt="" width={360} quality={78} loading="eager" /></span>
+      </>
+    )}
+    {id === 'aperozauber' && platten.map((platte) => <Image src={platte} alt="" width={600} quality={68} loading="eager" />)}
+    {id === 'mietblick' && <video src={mietshaus} muted loop playsinline preload="auto" />}
+    {id === 'gwunderfink' && [fernglas, landkarte, wink].map((fink) => <Image src={fink} alt="" width={540} quality={78} loading="eager" />)}
+    {id === 'a-real' && <video src={flur} muted loop playsinline preload="auto" />}
+    {id === 'sieunder' && (
+      <>
+        <Image class="zwei" src={laden} alt="" width={720} quality={68} loading="eager" />
+        <i class="vorhang links" />
+        <i class="vorhang rechts" />
+      </>
+    )}
+  </span>
+</template>

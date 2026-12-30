@@ -18,13 +18,18 @@
   --bi-nebel: #c4c0b3;
   --bi-schiefer: #4a514b; /* leise Angaben auf Papier */
 
-  /* Das Deck, Palette «Golden Hour». */
-  --bi-gruen: #103f32;
+  /* Die Startseite: Nacht als Grund, dazu Creme und Gelb aus dem Zeichen. */
+  --bi-weiss: #ffffff;
   --bi-creme: #f4ebd5;
   --bi-gelb: #ffb319;
-  --bi-schwalbe: #194977;
-  --bi-spiel: #e74c32;
-  --bi-umriss: #0b251c;
+
+  /* Rückseiten der Projektkarten, je in der Farbe des Projekts. */
+  --bi-karte-ryse: #b5430f;
+  --bi-karte-aperozauber: #23402a;
+  --bi-karte-mietblick: #17393c;
+  --bi-karte-gwunderfink: #0a4a2c;
+  --bi-karte-a-real: #1d4a47;
+  --bi-karte-sieunder: #413630;
 
   --bi-linie: rgb(243 237 223 / 0.16);
   --bi-linie-blatt: rgb(25 31 27 / 0.18);

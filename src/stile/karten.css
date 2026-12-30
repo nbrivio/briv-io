@@ -1,0 +1,453 @@
+/* Die Startseite: Fotokarten mit weissem Logo. Beim Darüberfahren spielt jede Karte ihre Pointe, ein Klick wendet sie. */
+/* Die Reihenfolge der Ebenen steht in jeder Datei, damit sie nicht von der Ladefolge abhängt. */
+@layer schriften, grund, bausteine;
+
+@layer bausteine {
+  html:has(.karten),
+  body:has(.karten) {
+    background: var(--bi-nacht);
+  }
+  body:has(.karten) {
+    --rand-breit: max(clamp(16px, 3vw, 44px), (100vw - 1480px) / 2);
+    --feder: cubic-bezier(0.3, 1.6, 0.5, 1);
+    color: var(--bi-creme);
+  }
+
+  /* Kopf */
+  .kopf.mit-claim {
+    align-items: center;
+    height: auto;
+    padding: 1.25rem var(--rand-breit);
+  }
+  .mit-claim .zeichen {
+    width: clamp(7.5rem, 12vw, 10.75rem);
+  }
+  .mit-claim h1 {
+    font: 600 clamp(1.125rem, 2vw, 1.625rem) / 1.1 var(--bi-font-titel);
+    letter-spacing: -0.02em;
+    text-align: right;
+  }
+  /* Das Zeichen neigt sich dem Zeiger zu und fliegt bei einem Klick kurz auf. */
+  .kopf-marke .zeichen {
+    translate: var(--blick-x, 0) var(--blick-y, 0);
+    rotate: var(--blick-dreh, 0deg);
+    transition: translate 500ms var(--kurve), rotate 500ms var(--kurve);
+  }
+  .kopf-marke .zeichen.flattert {
+    animation: auffliegen 700ms var(--kurve);
+  }
+  @keyframes auffliegen {
+    25% { transform: translateY(-14%) rotate(-7deg) scale(1.08); }
+    50% { transform: translateY(-4%) rotate(5deg) scale(1.03); }
+    75% { transform: translateY(-9%) rotate(-3deg) scale(1.05); }
+  }
+
+  /* Raster */
+  .karten {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(16px, 2.2vw, 34px);
+    padding: 4px var(--rand-breit) clamp(40px, 6vw, 88px);
+  }
+  @media (max-width: 980px) {
+    .karten { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 600px) {
+    .karten { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  }
+
+  /* Karte. Alle Masse hängen an ihrer Breite (cqw). Ohne Skript steht der Text der Rückseite unter dem Bild, siehe unten. */
+  .karte {
+    container-type: inline-size;
+    position: relative;
+  }
+  .k-ryse { --marke: var(--bi-karte-ryse); }
+  .k-aperozauber { --marke: var(--bi-karte-aperozauber); }
+  .k-mietblick { --marke: var(--bi-karte-mietblick); }
+  .k-gwunderfink { --marke: var(--bi-karte-gwunderfink); }
+  .k-a-real { --marke: var(--bi-karte-a-real); }
+  .k-sieunder { --marke: var(--bi-karte-sieunder); }
+
+  .vorn {
+    position: relative;
+    isolation: isolate;
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    border-radius: 7cqw;
+    background: var(--marke);
+    color: #fff;
+    font: inherit;
+    cursor: pointer;
+  }
+  .karten :focus-visible,
+  .mit-claim :focus-visible {
+    outline: 3px solid var(--bi-gelb);
+    outline-offset: 4px;
+  }
+  .foto,
+  .buehne,
+  .vorn::before {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .foto { transition: transform 1.6s var(--kurve); }
+  /* Ein Schleier hält Logo und Knopf auf jedem Foto lesbar. */
+  .vorn::before {
+    content: '';
+    z-index: 1;
+    /* Ein Pixel Überstand, damit am Rand keine helle Linie durchscheint. */
+    inset: -1px;
+    width: auto;
+    height: auto;
+    background: linear-gradient(rgb(0 0 0 / 0.13), rgb(0 0 0 / 0.2) 45%, rgb(0 0 0 / 0.67));
+  }
+  .buehne { z-index: 2; }
+  .buehne > * { position: absolute; }
+  .logo {
+    position: absolute;
+    z-index: 3;
+    left: 50%;
+    top: 44%;
+    width: 62%;
+    height: auto;
+    translate: -50% -50%;
+    transition: transform 600ms var(--feder);
+  }
+  .logo img { width: 100%; }
+  .wort {
+    width: auto;
+    font: 700 19cqw / 1 var(--bi-font-titel);
+    letter-spacing: -0.05em;
+    white-space: nowrap;
+  }
+
+  /* Der runde Knopf zeigt: Diese Karte lässt sich wenden. Auf der Rückseite liegt er am selben Ort. */
+  .knopf {
+    display: block;
+    width: max(44px, 12cqw);
+    aspect-ratio: 1;
+    border: max(2.5px, 0.75cqw) solid #fff;
+    border-radius: 50%;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18.5 12a6.5 6.5 0 1 1-2-4.7M17 3.6v4h-4'/%3E%3C/svg%3E") center / 72% no-repeat;
+    transition: rotate 600ms var(--feder);
+  }
+  .vorn > .knopf,
+  .zurueck {
+    position: absolute;
+    z-index: 4;
+    right: 6.5cqw;
+    bottom: 6.5cqw;
+  }
+  .zurueck {
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    cursor: pointer;
+  }
+  .an .vorn > .knopf,
+  .zurueck:hover .knopf { rotate: 180deg; }
+
+  .hinten {
+    padding: 8.5cqw;
+    border-radius: 7cqw;
+    background: var(--marke);
+    color: #fff;
+    font-size: max(15px, 4.1cqw);
+    line-height: 1.42;
+  }
+  .hinten h2 {
+    margin-bottom: 3.5cqw;
+    font: 700 10.5cqw / 1 var(--bi-font-titel);
+    letter-spacing: -0.035em;
+  }
+  .hinten h3 {
+    margin: 5cqw 0 0.8cqw;
+    font: 700 1em / 1.3 var(--bi-font-text);
+  }
+  .stand {
+    display: inline-block;
+    margin-top: 4.5cqw;
+    padding: 0.1em 0.8em 0.15em;
+    border: 1.5px solid currentColor;
+    border-radius: 99px;
+    font-size: 0.9em;
+    font-weight: 600;
+  }
+  .verweis { margin-top: 4cqw; }
+  .verweis a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 1.2em;
+    border-radius: 99px;
+    background: #fff;
+    color: var(--marke);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  /* Vorder- und Rückseite liegen Rücken an Rücken. */
+  .karte {
+    aspect-ratio: 4 / 5;
+    perspective: 1500px;
+  }
+  .dreher {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    transition: transform 700ms var(--kurve);
+  }
+  .vorn,
+  .hinten {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+  }
+  .hinten {
+    overflow: hidden;
+    transform: rotateY(180deg);
+    cursor: pointer;
+  }
+  .verweis {
+    position: absolute;
+    left: 8.5cqw;
+    bottom: 6.5cqw;
+    margin: 0;
+  }
+  .an .dreher { transform: translateY(-6px) rotate(-0.7deg); }
+  .an:nth-child(even) .dreher { transform: translateY(-6px) rotate(0.7deg); }
+  .karte.gewendet .dreher { transform: rotateY(180deg); }
+
+  /* ryse: Die Quittungen fallen, das Telefon verschluckt sie alle. */
+  .telefon {
+    left: 27%;
+    bottom: 0;
+    width: 38%;
+    height: 58cqw;
+    overflow: hidden;
+    border: 1.6cqw solid #14110f;
+    border-radius: 6.5cqw;
+    background: #14110f;
+    box-shadow: 0 2cqw 7cqw rgb(0 0 0 / 0.6);
+    transform: translateY(105%);
+    transition: transform 550ms var(--kurve);
+  }
+  .telefon img { width: 100%; border-radius: 5cqw; }
+  .an .telefon {
+    transform: translateY(8%);
+    animation: schluck 480ms 1.02s infinite ease-in-out;
+  }
+  @keyframes schluck {
+    40% { transform: translateY(10.5%) scale(1.035, 0.975); }
+  }
+  .zettel {
+    left: var(--x);
+    top: 0;
+    width: 15cqw;
+    height: 21cqw;
+    opacity: 0;
+    clip-path: polygon(0 0, 100% 0, 100% 95%, 90% 100%, 80% 95%, 70% 100%, 60% 95%, 50% 100%, 40% 95%, 30% 100%, 20% 95%, 10% 100%, 0 95%);
+    background:
+      linear-gradient(#54260a, #54260a) 50% 12% / 56% 1.3cqw no-repeat,
+      linear-gradient(transparent 70%, #d9824a 0),
+      repeating-linear-gradient(transparent 0 1.6cqw, #8a4416 0 2.2cqw) 50% 60% / 72% 62% no-repeat,
+      #d9824a;
+  }
+  .an .zettel { animation: fall 1.92s calc(0.12s + var(--i) * 0.24s) infinite; }
+  /* Acht Zettel im Abstand von 0,24 Sekunden ergeben eine Runde von 1,92 Sekunden. So reisst der Regen nie ab. */
+  @keyframes fall {
+    0% { opacity: 1; transform: translate(0, -24cqw) rotate(var(--r)); animation-timing-function: cubic-bezier(0.45, 0.2, 0.8, 0.75); }
+    30% { opacity: 1; transform: translate(calc(var(--z) * 0.35), 34cqw) rotate(calc(var(--r) * -1)) scale(0.95); animation-timing-function: cubic-bezier(0.3, 0.3, 0.7, 0.8); }
+    52% { opacity: 1; transform: translate(var(--z), 80cqw) scale(0.35); }
+    55%, 100% { opacity: 0; transform: translate(var(--z), 86cqw) scale(0.1); }
+  }
+  .zettel:nth-child(1) { --i: 0; --x: 6%; --z: 33cqw; --r: -18deg; }
+  .zettel:nth-child(2) { --i: 1; --x: 68%; --z: -29cqw; --r: 22deg; }
+  .zettel:nth-child(3) { --i: 2; --x: 36%; --z: 3cqw; --r: -9deg; }
+  .zettel:nth-child(4) { --i: 3; --x: 82%; --z: -43cqw; --r: 14deg; }
+  .zettel:nth-child(5) { --i: 4; --x: 18%; --z: 21cqw; --r: 26deg; }
+  .zettel:nth-child(6) { --i: 5; --x: 55%; --z: -16cqw; --r: -24deg; }
+  .zettel:nth-child(7) { --i: 6; --x: 2%; --z: 37cqw; --r: 12deg; }
+  .zettel:nth-child(8) { --i: 7; --x: 74%; --z: -35cqw; --r: -15deg; }
+
+  /* Apérozauber: Hokuspokus, jedes Mal liegt etwas anderes auf der Hand. */
+  .k-aperozauber .logo { width: 66%; }
+  .k-aperozauber .vorn::before {
+    background:
+      radial-gradient(circle at 50% 44%, rgb(10 20 12 / 0.77) 0 30%, transparent 62%),
+      linear-gradient(rgb(0 0 0 / 0.13), transparent 60%, rgb(0 0 0 / 0.67));
+  }
+  .k-aperozauber .buehne,
+  .k-sieunder .buehne,
+  .k-mietblick .buehne,
+  .k-a-real .buehne { z-index: 0; }
+  .k-aperozauber .buehne img,
+  .zwei,
+  .buehne video {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+  }
+  .k-aperozauber.an .buehne img { animation: zauber 3.2s calc(var(--i) * 0.4s) infinite; }
+  .k-aperozauber.an .logo { animation: wiegen 1.6s ease-in-out infinite alternate; }
+  .k-aperozauber .buehne img:nth-child(1) { --i: 1; }
+  .k-aperozauber .buehne img:nth-child(2) { --i: 2; }
+  .k-aperozauber .buehne img:nth-child(3) { --i: 3; }
+  .k-aperozauber .buehne img:nth-child(4) { --i: 4; }
+  .k-aperozauber .buehne img:nth-child(5) { --i: 5; }
+  .k-aperozauber .buehne img:nth-child(6) { --i: 6; }
+  .k-aperozauber .buehne img:nth-child(7) { --i: 7; }
+  @keyframes zauber {
+    0% { opacity: 1; transform: scale(1.07); }
+    4% { transform: none; }
+    12.5% { opacity: 1; transform: none; }
+    12.6%, 100% { opacity: 0; }
+  }
+  @keyframes wiegen {
+    from { transform: rotate(-5deg); }
+    to { transform: rotate(6deg); }
+  }
+
+  /* mietblick: Am Mietshaus geht Fenster um Fenster an. Der Punkt im Logo leuchtet mit. */
+  .k-mietblick .logo { width: 68%; }
+  .k-mietblick .logo b {
+    position: absolute;
+    right: 0.3%;
+    bottom: 1.5%;
+    width: 4.7%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #fff;
+    transition: background-color 500ms;
+  }
+  .k-mietblick.an .logo b { background: #c5ff1a; }
+  .k-mietblick .vorn::before,
+  .k-a-real .vorn::before { background: linear-gradient(transparent, rgb(0 0 0 / 0.12) 45%, rgb(0 0 0 / 0.4)); }
+
+  /* Gwunderfink: Er schaut, er sucht, er winkt. */
+  .k-gwunderfink .logo { width: 72%; }
+  .k-gwunderfink .vorn::before { background: linear-gradient(rgb(10 42 74 / 0.2), rgb(10 42 74 / 0.36) 45%, rgb(0 0 0 / 0.53)); }
+  .k-gwunderfink .buehne img {
+    left: 9%;
+    bottom: -9%;
+    width: 66%;
+    transform: translateY(112%);
+  }
+  .k-gwunderfink.an .logo { transform: translateY(-28cqw) scale(0.94); }
+  .k-gwunderfink.an .buehne img:nth-child(1) { animation: gucken 1.25s both; }
+  .k-gwunderfink.an .buehne img:nth-child(2) { animation: gucken 1.25s 1.15s both; }
+  .k-gwunderfink.an .buehne img:nth-child(3) { animation: auftreten 0.55s 2.3s var(--feder) both, winken 0.42s 2.9s infinite alternate ease-in-out; }
+  @keyframes gucken {
+    0%, 100% { transform: translateY(112%); }
+    22% { transform: translateY(8%) rotate(-5deg); }
+    50% { transform: translateY(5%) rotate(5deg); }
+    78% { transform: translateY(8%) rotate(-3deg); }
+  }
+  @keyframes auftreten {
+    from { transform: translateY(112%); }
+    to { transform: none; }
+  }
+  @keyframes winken {
+    from { transform: rotate(-3deg); }
+    to { transform: rotate(5deg) translateY(-2%); }
+  }
+
+  /* a—real: Im Schulhaus geht Licht um Licht an, dann rollt der Putzeimer herein und wieder hinaus. Beide Filme laufen endlos, den Start macht das Skript. */
+  .buehne video { transition: opacity 400ms; }
+  .an .buehne video { opacity: 1; transition: none; }
+
+  /* Sie&Er: Vorhang zu, Vorhang auf. */
+  .k-sieunder .logo { width: 66%; }
+  .k-sieunder .vorn::before { background: linear-gradient(rgb(20 14 11 / 0.36), rgb(20 14 11 / 0.46) 50%, rgb(20 14 11 / 0.78)); }
+  /* Eine Runde: zu, auf mit der anderen Ecke des Ladens, zu, auf mit der ersten. */
+  .k-sieunder.an .zwei { animation: umbau 6.4s infinite; }
+  @keyframes umbau {
+    0%, 13.9% { opacity: 0; }
+    14%, 63.9% { opacity: 1; }
+    64%, 100% { opacity: 0; }
+  }
+  .vorhang {
+    top: -2%;
+    width: 53%;
+    height: 104%;
+    background:
+      linear-gradient(transparent 70%, rgb(0 0 0 / 0.4)),
+      repeating-linear-gradient(90deg, #4d1420 0, #8d2c3d 3.2cqw, #a8414f 4.4cqw, #6d1d2c 7cqw, #4d1420 9cqw);
+  }
+  .links { left: 0; transform: translateX(-104%); transform-origin: 0 0; --her: -104%; }
+  .rechts { right: 0; transform: translateX(104%); transform-origin: 100% 0; --her: 104%; }
+  .an .vorhang { animation: auftakt 0.7s both, vorhang 3.2s 0.7s infinite; }
+  @keyframes auftakt {
+    from { transform: translateX(var(--her)); animation-timing-function: ease-in-out; }
+    to { transform: none; }
+  }
+  @keyframes vorhang {
+    0%, 12% { transform: none; animation-timing-function: cubic-bezier(0.6, 0, 0.2, 1); }
+    42%, 74% { transform: scaleX(0.17); animation-timing-function: cubic-bezier(0.6, 0, 0.3, 1); }
+    100% { transform: none; }
+  }
+
+  /* Die Zugabe */
+  .zugabe:not([hidden]) {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    z-index: 40;
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 0.8rem;
+    width: min(20rem, 78vw);
+    aspect-ratio: 4 / 5;
+    border-radius: 1.6rem;
+    background: var(--bi-gelb);
+    box-shadow: 0 1.5rem 5rem rgb(0 0 0 / 0.7);
+    color: var(--bi-nacht);
+    text-align: center;
+    translate: -50% -50%;
+    rotate: 3.5deg;
+    cursor: pointer;
+    animation: zugabe 800ms var(--feder);
+  }
+  @keyframes zugabe {
+    from { transform: translateY(100vh) rotate(-28deg); }
+  }
+  .z-zeichen { font: 600 7rem / 0.7 var(--bi-font-titel); }
+  .z-satz {
+    font: 700 2.5rem / 0.98 var(--bi-font-titel);
+    letter-spacing: -0.04em;
+  }
+
+  /* Ohne Skript lässt sich nichts wenden: Der Text der Rückseite steht unter dem Bild. */
+  @media (scripting: none) {
+    .karte { aspect-ratio: auto; perspective: none; }
+    .dreher,
+    .vorn,
+    .hinten { position: relative; }
+    .hinten { margin-top: 12px; transform: none; cursor: auto; }
+    .verweis { position: static; margin-top: 4cqw; }
+    .zurueck,
+    .vorn > .knopf { display: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .karten *,
+    .kopf-marke *,
+    .zugabe:not([hidden]) {
+      animation: none;
+      transition: none;
+    }
+  }
+}

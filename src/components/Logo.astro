@@ -1,0 +1,19 @@
+---
+// Das Logo jedes Projekts in Weiss. a—real hat noch keines und ist in der Titelschrift gesetzt.
+import { Image } from 'astro:assets';
+import ryse from '../assets/karten/logo-ryse.svg?url';
+import sieunder from '../assets/karten/logo-sieunder.svg?url';
+import gwunderfink from '../assets/karten/logo-gwunderfink.webp';
+import mietblick from '../assets/karten/logo-mietblick.webp';
+import aperozauber from '../assets/karten/logo-aperozauber.webp';
+
+const { id, name } = Astro.props;
+---
+
+{id === 'ryse' && <img class="logo" src={ryse} width="488" height="136" alt="" />}
+{id === 'sieunder' && <img class="logo" src={sieunder} width="467" height="189" alt="" />}
+{id === 'gwunderfink' && <Image class="logo" src={gwunderfink} alt="" width={640} loading="lazy" />}
+{id === 'aperozauber' && <Image class="logo" src={aperozauber} alt="" width={560} quality={70} loading="lazy" />}
+{/* Der Punkt ist einzeln gesetzt, weil er springen kann. */}
+{id === 'mietblick' && <span class="logo"><Image src={mietblick} alt="" width={640} loading="lazy" /><b /></span>}
+{id === 'a-real' && <span class="logo wort" aria-hidden="true">{name}</span>}
