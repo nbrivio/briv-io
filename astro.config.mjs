@@ -33,6 +33,8 @@ export default defineConfig({
   trailingSlash: 'always',
   build: { format: 'directory', inlineStylesheets: 'always' },
   markdown: { syntaxHighlight: false },
+  // Freigestellte Logos tragen eine Alphamaske. Verlustfrei gespeichert wiegt sie mehr als das Bild selbst.
+  image: { service: { entrypoint: 'astro/assets/services/sharp', config: { webp: { alphaQuality: 60, effort: 6 } } } },
   integrations: [sitemap({ serialize: (eintrag) => ({ ...eintrag, lastmod: geaendert(eintrag.url) }) })],
   security: {
     // GitHub Pages erlaubt keine eigenen Server-Kopfzeilen, deshalb als Meta-Angabe.

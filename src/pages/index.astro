@@ -17,7 +17,7 @@ const s = texte.start;
       <li class={`karte k-${k.id}`}>
         <div class="dreher">
           <button type="button" class="vorn" aria-expanded="false" aria-controls={`rueck-${k.id}`} aria-label={`${k.name}: Karte wenden`}>
-            <Image class="foto" src={k.bild} alt={k.foto} widths={[...new Set([360, 480, 720, 1080].map((b) => Math.min(b, k.bild.width)))]} sizes="(max-width: 600px) 92vw, (max-width: 980px) 46vw, 31vw" quality={66} loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'low'} decoding="async" />
+            <Image class="foto" src={k.bild} alt={k.foto} widths={[...new Set([360, 480, 720, 1080].map((b) => Math.min(b, k.bild.width)))]} sizes="(max-width: 600px) 92vw, (max-width: 980px) 46vw, 31vw" quality={66} loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'low'} decoding={i === 0 ? 'sync' : 'async'} />
             <Buehne id={k.id} />
             <Logo id={k.id} name={k.name} />
             <span class="knopf" aria-hidden="true"></span>
