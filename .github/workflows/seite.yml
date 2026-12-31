@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
   pull_request:
+  schedule:
+    # Täglicher Neubau in der Nacht. So fällt eine neue Sicherheitslücke auf, auch wenn niemand etwas ändert.
+    - cron: '41 23 * * *'
   workflow_dispatch:
 
 permissions:
@@ -29,7 +32,7 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
           cache: npm
@@ -41,9 +44,11 @@ jobs:
         run: npm run pruefen
       - name: Seite übergeben
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: dist
+          # Ohne diese Angabe fehlt der Ordner .well-known (security.txt) in der veröffentlichten Seite.
+          include-hidden-files: true
 
   veroeffentlichen:
     name: Veröffentlichen
@@ -60,3 +65,31 @@ jobs:
     steps:
       - id: ausliefern
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  melden:
+    name: Täglichen Neubau melden
+    # Scheitert der tägliche Neubau, eröffnet dieser Schritt eine Meldung im Repository und weist sie dem Eigentümer zu.
+    # Läuft er wieder, schliesst er sie. Sonst fällt ein Stillstand niemandem auf.
+    needs: [pruefen, veroeffentlichen]
+    if: always() && github.event_name == 'schedule'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TITEL: Täglicher Neubau gescheitert
+      LAUF: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      GELUNGEN: ${{ needs.pruefen.result == 'success' && needs.veroeffentlichen.result == 'success' }}
+    steps:
+      - name: Meldung eröffnen, ergänzen oder schliessen
+        run: |
+          nummer=$(gh issue list --state open --limit 200 --json number,title --jq "map(select(.title == \"$TITEL\"))[0].number // empty")
+          if [ "$GELUNGEN" = true ]; then
+            if [ -n "$nummer" ]; then gh issue close "$nummer" --comment "Der Neubau läuft wieder: $LAUF"; fi
+          elif [ -n "$nummer" ]; then
+            gh issue comment "$nummer" --body "Erneut gescheitert: $LAUF"
+          else
+            gh issue create --title "$TITEL" --assignee "$GITHUB_REPOSITORY_OWNER" --body "Die Website zeigt den Stand des letzten gelungenen Neubaus. Lauf: $LAUF"
+          fi
