@@ -13,6 +13,7 @@ const schema = z.object({
   rechtOeffentlich: z.boolean(),
   start: z.object({
     ...kopf,
+    satz: titel,
     vorbereitung: z.string().min(10).max(60),
   }),
   impressum: z.object({ ...kopf, titel, teile }),
