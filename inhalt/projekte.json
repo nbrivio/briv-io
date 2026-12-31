@@ -77,14 +77,15 @@
       "name": "Apérozauber",
       "bereit": true,
       "art": "Website",
-      "status": "In Arbeit",
+      "status": "Live",
       "feld": "ocker",
       "titel": "Verkauft wird das *Gefühl*",
       "zweck": "Eine Website, die eine Marke spürbar macht und Anfragen von Firmen und Privaten bringt.",
       "frage": "Was wäre, wenn eine Apéroplatte zuerst als Stimmung ankommt?",
       "beschrieb": "Ein Auftritt mit Handschrift und Bewegung. Die Anfrage kennt pro Platte Anzahl und Grösse, der Rest ist Vorfreude.",
       "seitentitel": "Apérozauber: Website für eine Apéro-Marke",
-      "beschreibung": "Website für Apérozauber: eine Marke, die das Gefühl verkauft und nicht die Esswaren, mit einer Anfrage für Firmen und Private. Eine Website von briv—io."
+      "beschreibung": "Website für Apérozauber: eine Marke, die das Gefühl verkauft und nicht die Esswaren, mit einer Anfrage für Firmen und Private. Eine Website von briv—io.",
+      "adresse": "https://www.aperozauber.ch"
     },
     {
       "id": "versed-academy",
