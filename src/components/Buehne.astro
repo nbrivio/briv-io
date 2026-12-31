@@ -19,7 +19,7 @@ const platten = Object.values(import.meta.glob('../assets/karten/aperozauber-*.w
     {id === 'ryse' && (
       <>
         {Array.from({ length: 8 }, () => <i class="zettel" />)}
-        <span class="telefon"><Image src={app} alt="" width={360} quality={78} loading="eager" /></span>
+        <span class="telefon"><Image src={app} alt="" width={420} quality={78} loading="eager" /></span>
       </>
     )}
     {id === 'aperozauber' && platten.map((platte) => <Image src={platte} alt="" width={600} quality={68} loading="eager" />)}
