@@ -26,7 +26,9 @@ for (const datei of [...verfolgt, ...gebaut]) {
 }
 
 try {
-  for (const zeile of git('log', '--format=%h %an <%ae> %cn %B').split('\n')) {
+  for (const roh of git('log', '--format=%h %an <%ae> %cn %B').split('\n')) {
+    // GitHub schreibt beim Zusammenführen den Namen des Branchs in den Commit. Der ist kein Vermerk, alles andere in der Zeile wird geprüft.
+    const zeile = roh.replace(/Merge pull request #\d+ from [\w.\/-]+$/, '');
     if (muster.test(zeile)) b.melde('Commit', zeile.slice(0, 60));
   }
 } catch {
