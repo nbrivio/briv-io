@@ -15,17 +15,26 @@
 
   /* Kopf */
   .kopf.mit-claim {
+    flex-wrap: wrap;
     align-items: center;
     height: auto;
-    padding: 1.25rem var(--rand-breit);
+    padding: 1.25rem var(--rand-breit) clamp(1.5rem, 3vw, 2.75rem);
   }
   .mit-claim .zeichen {
     width: clamp(7.5rem, 12vw, 10.75rem);
   }
-  .mit-claim h1 {
-    font: 600 clamp(1.125rem, 2vw, 1.625rem) / 1.1 var(--bi-font-titel);
+  .claim {
+    font: 600 clamp(1rem, 1.5vw, 1.25rem) / 1.1 var(--bi-font-titel);
     letter-spacing: -0.02em;
     text-align: right;
+  }
+  /* Der Satz nimmt die ganze Breite: in zwei Zeilen, auch am Telefon (ganz schmal drei). Die Karten bleiben im ersten Bild. */
+  .mit-claim h1 {
+    flex-basis: 100%;
+    margin-top: clamp(0.75rem, 2vw, 1.75rem);
+    font: 600 clamp(1.9rem, 0.95rem + 5.1vw, 5.5rem) / 0.98 var(--bi-font-titel);
+    letter-spacing: -0.045em;
+    text-wrap: balance;
   }
   /* Das Zeichen neigt sich dem Zeiger zu und fliegt bei einem Klick kurz auf. */
   .kopf-marke .zeichen {
