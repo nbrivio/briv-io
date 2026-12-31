@@ -1,6 +1,6 @@
 {
   "freigegeben": false,
-  "rechtOeffentlich": false,
+  "rechtOeffentlich": true,
   "start": {
     "seitentitel": "briv—io: Product Studio aus der Schweiz",
     "beschreibung": "briv—io ist das unabhängige Product Studio von Nicolas Brivio: Ideen, Experimente und Produkte aus der Schweiz, aus Neugier gebaut.",
@@ -29,7 +29,7 @@
     "seitentitel": "Datenschutz auf dieser Website",
     "beschreibung": "Welche Daten beim Besuch von briv—io anfallen: keine Cookies, keine Messung, kein Formular.",
     "titel": "Datenschutz",
-    "stand": "26. Nov. 26",
+    "stand": "31. Dez. 26",
     "teile": [
       {
         "titel": "Verantwortlich",

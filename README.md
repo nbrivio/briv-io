@@ -24,11 +24,11 @@ Alles, was sich ändert, liegt unter `inhalt/`, getrennt vom Code. Eine Änderun
 | `src/components/Buehne.astro` | Die Pointe jeder Karte beim Darüberfahren, die Bewegung dazu steht in `src/stile/karten.css`. Eine neue Karte braucht hier und in `Logo.astro` je einen Eintrag |
 | `inhalt/projekte.json` | Die Projekte in ihrer Reihenfolge. Mit `bereit: true` hat ein Kapitel Titel, Zweck, Frage, Beschrieb und eine eigene Seite. Mit `bereit: false` ist es angekündigt und steht nur mit Namen da |
 | `inhalt/texte.json` | Kopfangaben der Startseite, Impressum und Datenschutz |
-| `inhalt/studio.json` | Name, Person, Adresse und Mail. Kopf, Fuss, Impressum und strukturierte Daten lesen hier |
+| `inhalt/studio.json` | Name, Person und Mail, Postadresse freiwillig. Kopf, Fuss, Impressum und strukturierte Daten lesen hier |
 
 **Titelblatt oder ganze Seite:** Solange in `inhalt/projekte.json` `"oeffentlich": false` steht, zeigt die Seite nur das Titelblatt mit Zeichen und Claim. Mit `true` erscheinen die Projekte auf der Startseite und ihre eigenen Seiten.
 
-**Impressum und Datenschutz:** erscheinen erst, wenn in `inhalt/texte.json` `"rechtOeffentlich": true` steht. Vor dem Umzug auf die richtige Adresse gehören beide eingeschaltet.
+**Impressum und Datenschutz:** sind eingeschaltet (`"rechtOeffentlich": true` in `inhalt/texte.json`). Aus der Mail in `inhalt/studio.json` entsteht auch `/.well-known/security.txt`.
 
 **Ein Kapitelbild einhängen:** Datei nach `src/assets/bilder/kapitel/` legen (Querformat, so gross wie vorhanden), im Kapitel `"bild": "<Dateiname ohne Endung>"` und `"bildAlt": "<die Szene in einem Satz>"` eintragen. Ohne Bild trägt das Kapitel seine Farbe (`feld`) und seine Nummer.
 
@@ -36,7 +36,7 @@ Alles, was sich ändert, liegt unter `inhalt/`, getrennt vom Code. Eine Änderun
 
 Der Bau prüft die Angaben. Er bricht ab, wenn ein Pflichtfeld fehlt, ein Bild keinen Alt-Text hat oder ein Titel mit Punkt endet.
 
-`projekte.json` und `texte.json` tragen `freigegeben`. Solange dort `false` steht, sind die Texte Entwürfe. Auf der Testadresse werden sie geduldet. Mit `SITE_STUFE=live` bricht der Bau ab, bis alles freigegeben ist und Adresse und Mail in `studio.json` stehen.
+`projekte.json` und `texte.json` tragen `freigegeben`. Solange dort `false` steht, sind die Texte Entwürfe. Auf der Testadresse werden sie geduldet. Mit `SITE_STUFE=live` bricht der Bau ab, bis alles freigegeben ist und die Mail in `studio.json` steht.
 
 ## Aufbau
 
@@ -84,7 +84,7 @@ Die Seite läuft unter `www.nicolasbrivio.ch`. Adresse und Pfad stehen als Vorei
 | --- | --- | --- |
 | `SITE_STUFE` | `test` | `live` |
 
-In der Stufe `test` sperren `robots.txt` und die Seiten selbst alle Suchmaschinen, auch unter der eigenen Domain. `live` verlangt freigegebene Texte sowie Adresse und Mail in `inhalt/studio.json`. `SITE_ADRESSE` und `SITE_PFAD` lassen sich bei Bedarf als Variablen übersteuern.
+In der Stufe `test` sperren `robots.txt` und die Seiten selbst alle Suchmaschinen, auch unter der eigenen Domain. `live` verlangt freigegebene Texte und eine Mail in `inhalt/studio.json`. `SITE_ADRESSE` und `SITE_PFAD` lassen sich bei Bedarf als Variablen übersteuern.
 
 **Domain:** In den Pages-Einstellungen ist `www.nicolasbrivio.ch` als eigene Domain eingetragen. Beim Anbieter der Domain zeigt `www` als CNAME auf `nbrivio.github.io`, die Hauptdomain mit den A- und AAAA-Einträgen von GitHub Pages auf dieselbe Seite und leitet auf `www` weiter.
 

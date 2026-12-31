@@ -3,7 +3,7 @@ import roh from '../../inhalt/studio.json';
 import { istLive } from './stufe.js';
 
 // Eine Quelle für Name, Person und Kontakt: Kopf, Fuss, Impressum und strukturierte Daten lesen hier.
-// Adresse und Mail dürfen auf der Testadresse fehlen. Für die richtige Adresse sind sie Pflicht.
+// Die Mail ist für den Livegang Pflicht. Die Postadresse ist freiwillig: Die Seite verkauft nichts und nimmt keine Bestellungen an (docs/entscheide.md, Punkt 37).
 const schema = z.object({
   name: z.string().min(1),
   claim: z.string().min(1),
@@ -17,9 +17,8 @@ const schema = z.object({
 
 export const studio = schema.parse(roh);
 
-const fehlt = ['strasse', 'plz', 'ort', 'email'].filter((feld) => !studio[feld]);
-if (istLive && fehlt.length > 0) {
-  throw new Error(`Angaben zum Studio fehlen (inhalt/studio.json): ${fehlt.join(', ')}`);
+if (istLive && !studio.email) {
+  throw new Error('Die Mailadresse fehlt (inhalt/studio.json).');
 }
 
 /** Vollständige Postadresse oder null, solange sie nicht eingetragen ist. */

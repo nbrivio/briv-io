@@ -31,6 +31,8 @@ const s = texte.start;
             {k.adresse && <p class="verweis"><a href={k.adresse} target="_blank" rel="noopener" aria-label={`Website öffnen: ${k.name}, in neuem Fenster`}>Website öffnen</a></p>}
             <button type="button" class="zurueck" aria-label="Karte zurückwenden"><span class="knopf"></span></button>
           </div>
+          {/* Am Telefon spielt die Karte in der Mitte von selbst. Dieser Knopf hält alle an. */}
+          <button type="button" class="ruhe" aria-label="Bewegung anhalten"><span class="knopf"></span></button>
         </div>
       </li>
     ))}

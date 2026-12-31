@@ -152,6 +152,28 @@
     background: none;
     cursor: pointer;
   }
+  /* Nur ohne Maus: Dort spielen die Karten von selbst, also braucht es einen Halt. */
+  .ruhe { display: none; }
+  @media (hover: none) and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    .ruhe {
+      position: absolute;
+      left: 6.5cqw;
+      bottom: 6.5cqw;
+      display: block;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: none;
+      cursor: pointer;
+      transform: translateZ(1px);
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+    }
+    .gewendet .ruhe { visibility: hidden; }
+  }
+  .ruhe .knopf { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M9 7.5v9M15 7.5v9'/%3E%3C/svg%3E"); }
+  .angehalten .ruhe .knopf { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23fff' stroke='%23fff' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M9.5 7.5v9l7-4.5z'/%3E%3C/svg%3E"); }
+
   .an .vorn > .knopf,
   .zurueck:hover .knopf { rotate: 180deg; }
 

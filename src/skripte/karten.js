@@ -14,6 +14,7 @@ if (raster) {
   const zugabe = document.querySelector('.zugabe');
   const ruhig = matchMedia('(prefers-reduced-motion: reduce)');
   const mitMaus = matchMedia('(hover: hover)');
+  const ruheknoepfe = raster.querySelectorAll('.ruhe');
   const offen = (karte) => karte.classList.contains('gewendet');
 
   // Die Bühne einer Karte kommt aus dem Vorrat und gilt als bereit, sobald ihre Bilder da sind.
@@ -83,11 +84,28 @@ if (raster) {
     });
   });
 
-  // Ohne Maus spielt die Karte, die gerade in der Mitte des Schirms steht.
+  // Ohne Maus spielt die Karte, die gerade in der Mitte des Schirms steht, bis jemand die Bewegung anhält.
+  let angehalten = false;
+  let mittig = null;
   const mitte = new IntersectionObserver((eintraege) => {
     if (mitMaus.matches) return;
-    eintraege.forEach((e) => (e.isIntersecting ? spiele(e.target) : halte(e.target)));
+    eintraege.forEach((e) => {
+      if (e.isIntersecting) {
+        mittig = e.target;
+        if (!angehalten) spiele(e.target);
+      } else {
+        if (mittig === e.target) mittig = null;
+        halte(e.target);
+      }
+    });
   }, { rootMargin: '-46% 0px -46% 0px' });
+  ruheknoepfe.forEach((knopf) => knopf.addEventListener('click', () => {
+    angehalten = !angehalten;
+    raster.classList.toggle('angehalten', angehalten);
+    ruheknoepfe.forEach((k) => k.setAttribute('aria-label', angehalten ? 'Bewegung starten' : 'Bewegung anhalten'));
+    if (angehalten) karten.forEach(halte);
+    else if (mittig) spiele(mittig);
+  }));
 
   // Beim ersten Lebenszeichen lädt der Rest, damit danach keine Karte warten lässt.
   const lebenszeichen = ['pointermove', 'touchstart', 'scroll', 'keydown'];
