@@ -103,6 +103,31 @@ for (const seite of seiten) {
   }
 }
 
+// Ohne Maus: Die mittlere Karte spielt von selbst. Der Knopf hält alle an, auch nach dem Weiterscrollen, und startet sie wieder (WCAG 2.2.2).
+{
+  const ort = 'Bewegung anhalten (Handy)';
+  const kontext = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+  const fenster = await kontext.newPage();
+  fenster.on('pageerror', (fehler) => b.melde(ort, `Skriptfehler: ${fehler.message}`));
+  await fenster.goto(`${adresse}/`, { waitUntil: 'networkidle' });
+  const zurMitte = (i) => fenster.evaluate((n) => document.querySelectorAll('.karte')[n].scrollIntoView({ block: 'center', behavior: 'instant' }), i);
+  const spielt = (i) => fenster.waitForFunction((n) => document.querySelectorAll('.karte')[n].classList.contains('an'), i, { timeout: 5000 }).then(() => true, () => false);
+  await zurMitte(2);
+  if (!(await spielt(2))) b.melde(ort, 'die mittlere Karte spielt nicht von selbst');
+  const knopf = (i) => fenster.locator('.karte').nth(i).locator('.ruhe');
+  const mass = await knopf(2).boundingBox();
+  if (!mass || mass.width < 44 || mass.height < 44) b.melde(ort, 'der Knopf fehlt oder ist kleiner als 44 Pixel');
+  await knopf(2).tap();
+  await zurMitte(4);
+  await fenster.waitForTimeout(600);
+  const laeuft = await fenster.evaluate(() => document.querySelectorAll('.karte.an').length + [...document.querySelectorAll('.buehne video')].filter((v) => !v.paused).length + document.getAnimations().filter((a) => a.effect.getTiming().iterations === Infinity).length);
+  if (laeuft > 0) b.melde(ort, 'nach dem Anhalten bewegt sich noch etwas');
+  if ((await knopf(4).getAttribute('aria-label')) !== 'Bewegung starten') b.melde(ort, 'der Knopf sagt nicht, dass er wieder startet');
+  await knopf(4).tap();
+  if (!(await spielt(4))) b.melde(ort, 'die Karte startet nicht wieder');
+  await kontext.close();
+}
+
 // Karten: Die Pointe spielt beim Darüberfahren, ein Klick wendet, Escape legt zurück, das Zeichen mischt.
 for (const [name, width, height] of [breiten[0], breiten[1], breiten[2], breiten[3]]) {
   const ort = `Karten (${name})`;
