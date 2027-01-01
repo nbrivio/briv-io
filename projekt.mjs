@@ -9,7 +9,7 @@ export const projekt = {
   symbole: [['/favicon.png', '96x96', 'image/png']],
   // Die beiden Namen tragen ihren langen Strich zu Recht.
   erlaubteWoerter: ['briv—io', 'a—real'],
-  schreibweisen: [['briv-io|Briv-io|Brivio Studio', 'Marke falsch geschrieben, richtig ist «briv—io»']],
+  schreibweisen: [['briv-io|Briv-io|Brivio Studio', 'Marke falsch geschrieben, richtig ist «briv—io»'], ['Website OS|Operation Center|Command Center|Prüfpunkt', 'interner Begriff, den Besucher nicht verstehen']],
   interneSeiten: [],
   // Neun Karten mit Text auf beiden Seiten statt sechs (Entscheid 47). Gepackt sind es 11 kB.
   htmlGrenze: 43_000,
