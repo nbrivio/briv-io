@@ -1,0 +1,32 @@
+---
+// Die letzte Karte zeigt, wer dahintersteht. Aufbau wie bei den Projekten, als Pointe wandert das Abendlicht über die Wand.
+import { Image } from 'astro:assets';
+import licht from '../assets/karten/ich.webp';
+import spaeter from '../assets/karten/ich-2.webp';
+import { texte } from '../inhalt/texte.js';
+
+const ich = texte.ich;
+---
+
+<li class="karte k-ich">
+  <div class="dreher">
+    <button type="button" class="vorn" aria-expanded="false" aria-controls="rueck-ich" aria-label={`${ich.name}: Karte wenden`}>
+      <Image class="foto" src={licht} alt={ich.foto} widths={[360, 480, 720, 1080]} sizes="(max-width: 600px) 92vw, (max-width: 980px) 46vw, 31vw" quality={66} loading="lazy" fetchpriority="low" decoding="async" />
+      <template class="vorrat">
+        <span class="buehne" aria-hidden="true"><Image class="zwei" src={spaeter} alt="" width={720} quality={68} loading="eager" /></span>
+      </template>
+      <span class="logo wort" aria-hidden="true">{ich.name}</span>
+      <span class="knopf" aria-hidden="true"></span>
+    </button>
+    <div class="hinten" id="rueck-ich">
+      <h2>{ich.name}</h2>
+      <p>{ich.was}</p>
+      <h3>{ich.titel}</h3>
+      <p>{ich.weiter}</p>
+      <p class="stand">{ich.stand}</p>
+      <p class="verweis"><a href={ich.adresse} target="_blank" rel="me noopener" aria-label={`${ich.verweis}, in neuem Fenster`}>{ich.verweis}</a></p>
+      <button type="button" class="zurueck" aria-label="Karte zurückwenden"><span class="knopf"></span></button>
+    </div>
+    <button type="button" class="ruhe" aria-label="Bewegung anhalten"><span class="knopf"></span></button>
+  </div>
+</li>

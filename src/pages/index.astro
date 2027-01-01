@@ -3,6 +3,7 @@ import '../stile/karten.css';
 import { Image } from 'astro:assets';
 import Seite from '../layouts/Seite.astro';
 import Buehne from '../components/Buehne.astro';
+import Ich from '../components/Ich.astro';
 import Logo from '../components/Logo.astro';
 import { karten } from '../inhalt/karten.js';
 import { betrieb } from '../../kern/betrieb.js';
@@ -36,6 +37,7 @@ const s = texte.start;
         </div>
       </li>
     ))}
+    <Ich />
   </ul>
   <!-- Die Zugabe kommt erst, wenn jemand am Ende trotzdem weiterscrollt. -->
   <div class="zugabe" lang="en" hidden>

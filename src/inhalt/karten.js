@@ -6,7 +6,7 @@ import { istLive } from '../../kern/stufe.js';
 // «foto» beschreibt das Bild der Vorderseite. «rueckseite» erscheint beim Wenden: was das Projekt ist (zwei Sätze),
 // was Nicolas daran gemacht hat und wie weit es ist. Mit «adresse» führt die Rückseite zur Website des Projekts.
 // Foto und Logo liegen unter src/assets/karten/, die Pointe jeder Karte in src/components/Buehne.astro.
-const rueckseite = z.object({ was: z.string().min(60).max(240), gemacht: z.string().min(20).max(120), stand: z.string().min(3).max(30) });
+const rueckseite = z.object({ was: z.string().min(60).max(240), gemacht: z.string().min(20).max(240), stand: z.string().min(3).max(30) });
 
 const schema = z.object({
   // Solange hier false steht, sind die Texte der Rückseiten Entwürfe. Für die Stufe «live» müssen sie freigegeben sein.

@@ -16,6 +16,17 @@ const schema = z.object({
     satz: titel,
     vorbereitung: z.string().min(10).max(60),
   }),
+  // Die letzte Karte der Startseite zeigt die Person hinter den Projekten und führt zu LinkedIn.
+  ich: z.object({
+    foto: z.string().min(10).max(120),
+    name: z.string().min(2).max(30),
+    was: z.string().min(60).max(240),
+    titel,
+    weiter: z.string().min(20).max(240),
+    stand: z.string().min(3).max(30),
+    adresse: z.url().startsWith('https://www.linkedin.com/in/'),
+    verweis: z.string().min(5).max(26),
+  }),
   impressum: z.object({ ...kopf, titel, teile }),
   datenschutz: z.object({ ...kopf, titel, stand: z.string().regex(/^\d{1,2}\. [A-Z][a-zä]{2}\. \d{2}$/, 'Datum als TT. Mon. JJ'), teile }),
 });
