@@ -1,9 +1,9 @@
 ---
 import { Image } from 'astro:assets';
 import zeichen from '../assets/marke/briv-io-zeichen.png';
-import { studio } from '../inhalt/studio.js';
+import { betrieb } from '../../kern/betrieb.js';
 import { texte } from '../inhalt/texte.js';
-import { pfad } from '../inhalt/pfad.js';
+import { pfad } from '../../kern/pfad.js';
 
 // Auf der Startseite stehen im Kopf der Claim und gross darunter der Satz an die Besucher. Er ist die Überschrift der Seite.
 const { start = false } = Astro.props;
@@ -11,8 +11,8 @@ const { start = false } = Astro.props;
 
 <header class:list={['kopf', { 'mit-claim': start }]}>
   <a class="kopf-marke" href={pfad('/')}>
-    <Image class="zeichen" src={zeichen} alt={`${studio.name}, zur Startseite`} widths={[220, 360]} quality={70} sizes="(max-width: 700px) 120px, 172px" loading="eager" />
+    <Image class="zeichen" src={zeichen} alt={`${betrieb.name}, zur Startseite`} widths={[220, 360]} quality={70} sizes="(max-width: 700px) 120px, 172px" loading="eager" />
   </a>
-  {start && <p class="claim" lang="en">{studio.claim}</p>}
+  {start && <p class="claim" lang="en">{betrieb.claim}</p>}
   {start && <h1>{texte.start.satz}</h1>}
 </header>

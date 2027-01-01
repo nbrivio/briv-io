@@ -1,0 +1,124 @@
+---
+// Alle Angaben im <head>: Suche, Vorschau beim Teilen, strukturierte Daten. Keine Gestaltung.
+import { betrieb } from './betrieb.js';
+import { projekt } from './projekt.mjs';
+import { istLive } from './stufe.js';
+import { pfad } from './pfad.js';
+import { lesbar } from './adresse.js';
+
+interface Props {
+  /** Titel ohne Markenname, der Kern hängt ihn an. */
+  titel: string;
+  /** Der Titel ist fertig, der Kern hängt nichts an. */
+  titelFertig?: boolean;
+  beschreibung: string;
+  /** Beschreibt das Vorschaubild. */
+  vorschauText: string;
+  /** Eigenes Vorschaubild der Seite, 1200 auf 630, als Pfad mit Unterpfad. Ohne Angabe gilt /vorschau.jpg. */
+  vorschaubild?: string;
+  /** Farbe der Browserleiste. */
+  farbe: string;
+  sprache?: string;
+  /** Arbeitsseite oder Fehlerseite, nie in der Suche. */
+  intern?: boolean;
+  /** Schriften für das Vorladen: Titel und Fliesstext. */
+  schriften?: string[];
+  /** Dieselbe Seite in anderen Sprachen: { 'de-CH': '/', 'it-CH': '/it/' }. Die erste gilt als Standard. */
+  fassungen?: Record<string, string>;
+  /** Brotkrumen als [Name, Pfad], ohne Startseite. */
+  brotkrumen?: [string, string][];
+  /** Art des Betriebs nach schema.org und zusätzliche Angaben dazu. */
+  art?: string;
+  betriebsdaten?: Record<string, unknown>;
+  /** Zusätzliche Angaben zur Seite und zur Website in den strukturierten Daten. */
+  seitendaten?: Record<string, unknown>;
+  websitedaten?: Record<string, unknown>;
+  /** Weitere Einträge für die strukturierten Daten. */
+  daten?: Record<string, unknown>[];
+}
+
+const { titel, titelFertig = false, beschreibung, vorschauText, vorschaubild = pfad('/vorschau.jpg'), farbe, sprache = projekt.sprachen[0], intern = false, schriften = [], fassungen = {}, brotkrumen = [], art = 'LocalBusiness', betriebsdaten = {}, seitendaten = {}, websitedaten = {}, daten = [] } = Astro.props;
+
+const marke = projekt.titelMarke || betrieb.name;
+const seitentitel = titelFertig || titel.includes(marke) ? titel : `${titel} | ${marke}`;
+const voll = (ziel: string) => lesbar(new URL(pfad(ziel), Astro.site).href);
+const adresse = lesbar(new URL(Astro.url.pathname, Astro.site).href);
+const anfang = voll('/');
+// Vorschau-Dienste rufen das Bild ab, darum bleibt seine Adresse in der technischen Form.
+const vorschau = new URL(vorschaubild, Astro.site).href;
+const finden = istLive && !intern;
+const andere = Object.entries(fassungen);
+
+// Leere Angaben fallen weg, statt als null in den Daten zu stehen.
+const ohneLeere = (eintrag: Record<string, unknown>) => Object.fromEntries(Object.entries(eintrag).filter(([, wert]) => wert !== null && wert !== undefined));
+
+// Ein Block je Seite, dieselbe Kennung für dieselbe Sache auf allen Seiten.
+const graph = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    ohneLeere({
+      '@type': art,
+      '@id': `${anfang}#betrieb`,
+      name: betrieb.name,
+      description: betrieb.kurz,
+      url: anfang,
+      image: vorschau,
+      email: betrieb.email,
+      telephone: betrieb.telefon?.replaceAll(' ', ''),
+      address: ohneLeere({ '@type': 'PostalAddress', streetAddress: betrieb.strasse, postalCode: betrieb.plz, addressLocality: betrieb.ort, addressCountry: 'CH' }),
+      ...betriebsdaten,
+    }),
+    { '@type': 'WebSite', '@id': `${anfang}#website`, url: anfang, name: betrieb.name, inLanguage: projekt.sprachen, publisher: { '@id': `${anfang}#betrieb` }, ...websitedaten },
+    ohneLeere({
+      '@type': 'WebPage',
+      '@id': `${adresse}#seite`,
+      url: adresse,
+      name: seitentitel,
+      description: beschreibung,
+      inLanguage: sprache,
+      isPartOf: { '@id': `${anfang}#website` },
+      about: { '@id': `${anfang}#betrieb` },
+      breadcrumb: brotkrumen.length ? { '@id': `${adresse}#pfad` } : null,
+      ...seitendaten,
+    }),
+    ...(brotkrumen.length
+      ? [{ '@type': 'BreadcrumbList', '@id': `${adresse}#pfad`, itemListElement: [['Start', '/'], ...brotkrumen].map(([name, ziel], i) => ({ '@type': 'ListItem', position: i + 1, name, item: voll(ziel) })) }]
+      : []),
+    ...daten,
+  ],
+};
+// Ein «</script>» in einem Text darf den Block nicht schliessen.
+const graphText = JSON.stringify(graph).replaceAll('<', '\\u003c');
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{seitentitel}</title>
+<meta name="description" content={beschreibung} />
+<meta name="robots" content={finden ? 'index, follow' : 'noindex, nofollow'} />
+{finden && projekt.suchdienste.google && <meta name="google-site-verification" content={projekt.suchdienste.google} />}
+{finden && projekt.suchdienste.bing && <meta name="msvalidate.01" content={projekt.suchdienste.bing} />}
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<link rel="canonical" href={adresse} />
+{andere.length > 1 && andere.map(([lang, ziel]) => <link rel="alternate" hreflang={lang} href={voll(ziel)} />)}
+{andere.length > 1 && <link rel="alternate" hreflang="x-default" href={voll(andere[0][1])} />}
+<meta name="theme-color" content={farbe} />
+<meta name="format-detection" content="telephone=no" />
+{projekt.symbole.map(([datei, sizes, type]) => <link rel="icon" href={pfad(datei)} sizes={sizes || undefined} type={type || undefined} />)}
+<link rel="apple-touch-icon" href={pfad('/apple-touch-icon.png')} />
+{schriften.map((schrift) => <link rel="preload" href={schrift} as="font" type="font/woff2" crossorigin />)}
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={betrieb.name} />
+<meta property="og:locale" content={sprache.replace('-', '_')} />
+<meta property="og:url" content={adresse} />
+<meta property="og:title" content={seitentitel} />
+<meta property="og:description" content={beschreibung} />
+<meta property="og:image" content={vorschau} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={vorschauText} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={seitentitel} />
+<meta name="twitter:description" content={beschreibung} />
+<meta name="twitter:image" content={vorschau} />
+<script type="application/ld+json" is:inline set:html={graphText} />

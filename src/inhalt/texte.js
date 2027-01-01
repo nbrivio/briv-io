@@ -1,6 +1,6 @@
 import { z } from 'astro/zod';
 import roh from '../../inhalt/texte.json';
-import { istLive } from './stufe.js';
+import { istLive } from '../../kern/stufe.js';
 
 // Texte der Startseite und der Rechtsseiten. Jede Seite hat eigenen Titel und eigene Beschreibung.
 const titel = z.string().min(1).max(60).refine((t) => !/\.\*?$/.test(t), 'Titel enden ohne Punkt.');

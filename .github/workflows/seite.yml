@@ -5,8 +5,8 @@ on:
     branches: [main]
   pull_request:
   schedule:
-    # Täglicher Neubau in der Nacht. So fällt eine neue Sicherheitslücke auf, auch wenn niemand etwas ändert.
-    - cron: '41 23 * * *'
+    # Täglicher Neubau kurz nach Mitternacht Schweizer Zeit, damit Hinweise pünktlich erscheinen und verschwinden.
+    - cron: '23 23 * * *'
   workflow_dispatch:
 
 permissions:
@@ -17,10 +17,11 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  # Die Seite läuft unter der eigenen Domain. Die Variablen dienen nur dazu, sie bei Bedarf zu übersteuern.
-  SITE_ADRESSE: ${{ vars.SITE_ADRESSE || 'https://www.nicolasbrivio.ch' }}
-  SITE_PFAD: ${{ vars.SITE_PFAD || '/' }}
+  SITE_ADRESSE: ${{ vars.SITE_ADRESSE || format('https://{0}.github.io', github.repository_owner) }}
+  SITE_PFAD: ${{ vars.SITE_PFAD || format('/{0}', github.event.repository.name) }}
   SITE_STUFE: ${{ vars.SITE_STUFE || 'test' }}
+  # Empfänger eines Formulars. Leer bei Websites ohne Formular.
+  SITE_ANFRAGE_ZIEL: ${{ vars.SITE_ANFRAGE_ZIEL }}
 
 jobs:
   pruefen:
@@ -49,6 +50,34 @@ jobs:
           path: dist
           # Ohne diese Angabe fehlt der Ordner .well-known (security.txt) in der veröffentlichten Seite.
           include-hidden-files: true
+      - name: Übergabe enthält security.txt
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: tar -tf "$RUNNER_TEMP/artifact.tar" | grep -qx './.well-known/security.txt'
+
+  trockenlauf:
+    name: Trockenlauf für die richtige Adresse
+    # Baut und prüft die Seite so, wie sie auf der richtigen Adresse laufen wird. Es wird nichts veröffentlicht.
+    # Läuft bei jedem Push, solange die Seite noch auf der Testadresse steht. So ist jederzeit sicher, dass der Umzug klappt.
+    # Abschalten mit der Variable SITE_TROCKENLAUF = aus.
+    if: vars.SITE_STUFE != 'live' && vars.SITE_TROCKENLAUF != 'aus'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      SITE_ADRESSE: ''
+      SITE_PFAD: /
+      SITE_STUFE: live
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Bauen und alle Prüfungen mit den Einstellungen der richtigen Adresse
+        run: npm run pruefen
 
   veroeffentlichen:
     name: Veröffentlichen
@@ -69,7 +98,7 @@ jobs:
   melden:
     name: Täglichen Neubau melden
     # Scheitert der tägliche Neubau, eröffnet dieser Schritt eine Meldung im Repository und weist sie dem Eigentümer zu.
-    # Läuft er wieder, schliesst er sie. Sonst fällt ein Stillstand niemandem auf.
+    # Läuft er wieder, schliesst er sie. Sonst fällt ein Stillstand erst auf, wenn ein Hinweis falsch stehen bleibt.
     needs: [pruefen, veroeffentlichen]
     if: always() && github.event_name == 'schedule'
     runs-on: ubuntu-24.04
@@ -91,5 +120,5 @@ jobs:
           elif [ -n "$nummer" ]; then
             gh issue comment "$nummer" --body "Erneut gescheitert: $LAUF"
           else
-            gh issue create --title "$TITEL" --assignee "$GITHUB_REPOSITORY_OWNER" --body "Die Website zeigt den Stand des letzten gelungenen Neubaus. Lauf: $LAUF"
+            gh issue create --title "$TITEL" --assignee "$GITHUB_REPOSITORY_OWNER" --body "Die Website zeigt den Stand des letzten gelungenen Neubaus. Befristete Hinweise werden nicht mehr ein- oder ausgeblendet. Lauf: $LAUF"
           fi
