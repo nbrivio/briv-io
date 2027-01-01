@@ -4,7 +4,7 @@ import { Image } from 'astro:assets';
 import Seite from '../../layouts/Seite.astro';
 import { bereite, anzahl } from '../../inhalt/projekte.js';
 import Betont from '../../components/Betont.astro';
-import { pfad } from '../../inhalt/pfad.js';
+import { pfad } from '../../../kern/pfad.js';
 
 export function getStaticPaths() {
   return bereite.map((projekt, i) => ({
@@ -29,7 +29,7 @@ const daten = [
     inLanguage: 'de-CH',
     url: adresse,
     creator: { '@id': `${anfang}#person` },
-    publisher: { '@id': `${anfang}#studio` },
+    publisher: { '@id': `${anfang}#betrieb` },
     mainEntityOfPage: { '@id': `${adresse}#seite` },
     ...(p.adresse && { sameAs: p.adresse }),
   },

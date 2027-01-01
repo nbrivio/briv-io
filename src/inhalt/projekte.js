@@ -1,6 +1,6 @@
 import { z } from 'astro/zod';
 import roh from '../../inhalt/projekte.json';
-import { istLive } from './stufe.js';
+import { istLive } from '../../kern/stufe.js';
 
 // Die Kapitel der Ausstellung, in der Reihenfolge der Datei.
 // Ein Kapitel mit «bereit: false» ist angekündigt: Es steht mit Namen in der Ausstellung, hat aber noch keine eigene Seite.

@@ -1,7 +1,7 @@
 ---
 import '../stile/blatt.css';
 import Seite from '../layouts/Seite.astro';
-import { studio, anschrift } from '../inhalt/studio.js';
+import { betrieb } from '../../kern/betrieb.js';
 import { texte, rechtsseiten } from '../inhalt/texte.js';
 
 // Impressum und Datenschutz aus einer Vorlage. Sind sie ausgeschaltet, entsteht keine der beiden Seiten.
@@ -25,11 +25,11 @@ const zeigeAnbieter = recht === 'impressum';
         <div class="teil">
           <h2>Anbieter</h2>
           <address>
-            {studio.person}
-            {anschrift && (<><br />{anschrift.strasse}<br />{anschrift.plz} {anschrift.ort}</>)}
+            {betrieb.person}
+            {betrieb.ort && (<>{betrieb.strasse && <><br />{betrieb.strasse}</>}<br />{betrieb.plz} {betrieb.ort}</>)}
             <br />Schweiz
           </address>
-          {studio.email && <p><a href={`mailto:${studio.email}`}>{studio.email}</a></p>}
+          <p><a href={`mailto:${betrieb.email}`}>{betrieb.email}</a></p>
         </div>
       )
     }

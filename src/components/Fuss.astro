@@ -1,19 +1,12 @@
 ---
-import { studio } from '../inhalt/studio.js';
+import { betrieb } from '../../kern/betrieb.js';
 import { texte, rechtsseiten } from '../inhalt/texte.js';
-import { pfad } from '../inhalt/pfad.js';
-
-// Der Fuss erscheint erst, wenn es etwas zu verweisen gibt: die Mail oder die Rechtsseiten.
-const verweise = rechtsseiten.length > 0 || studio.email;
+import { pfad } from '../../kern/pfad.js';
 ---
 
-{
-  verweise && (
-    <footer class="fuss">
-      <ul>
-        {studio.email && <li><a href={`mailto:${studio.email}`}>{studio.email}</a></li>}
-        {rechtsseiten.map((recht) => <li><a href={pfad(`/${recht}/`)}>{texte[recht].titel}</a></li>)}
-      </ul>
-    </footer>
-  )
-}
+<footer class="fuss">
+  <ul>
+    <li><a href={`mailto:${betrieb.email}`}>{betrieb.email}</a></li>
+    {rechtsseiten.map((recht) => <li><a href={pfad(`/${recht}/`)}>{texte[recht].titel}</a></li>)}
+  </ul>
+</footer>

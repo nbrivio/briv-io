@@ -244,11 +244,15 @@
     -webkit-backface-visibility: hidden;
     backface-visibility: hidden;
   }
+  /* Mindestens so hoch wie die Karte. Auf schmalen Karten und bei grosser Schrift wächst sie nach unten, statt Text abzuschneiden. */
   .hinten {
-    overflow: hidden;
+    inset: 0 0 auto;
+    min-height: 100%;
+    padding-bottom: calc(6.5cqw + max(44px, 12cqw) + 3.5cqw);
     transform: rotateY(180deg);
     cursor: pointer;
   }
+  .karte.gewendet { z-index: 1; }
   .verweis {
     position: absolute;
     left: 8.5cqw;
@@ -467,7 +471,7 @@
     .dreher,
     .vorn,
     .hinten { position: relative; }
-    .hinten { margin-top: 12px; transform: none; cursor: auto; }
+    .hinten { margin-top: 12px; padding-bottom: 8.5cqw; transform: none; cursor: auto; }
     .verweis { position: static; margin-top: 4cqw; }
     .zurueck,
     .vorn > .knopf { display: none; }

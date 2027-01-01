@@ -12,17 +12,19 @@
     "preview": "astro preview",
     "markenbilder": "node werkzeuge/markenbilder.mjs",
     "pruefen:html": "html-validate \"dist/**/*.html\"",
-    "pruefen:abhaengigkeiten": "node pruefungen/abhaengigkeiten.mjs",
-    "pruefen:gate": "node pruefungen/gate.mjs",
-    "pruefen:kontrast": "node pruefungen/kontrast.mjs",
-    "pruefen:vermerke": "node pruefungen/vermerke.mjs",
-    "pruefen:browser": "node pruefungen/browser.mjs",
-    "pruefen:ladezeit": "node pruefungen/ladezeit.mjs",
-    "pruefen": "npm run build && npm run pruefen:html && npm run pruefen:gate && npm run pruefen:kontrast && npm run pruefen:vermerke && npm run pruefen:browser && npm run pruefen:ladezeit"
+    "pruefen:abhaengigkeiten": "node kern/pruefungen/abhaengigkeiten.mjs",
+    "pruefen:gate": "node kern/pruefungen/gate.mjs",
+    "pruefen:kontrast": "node kern/pruefungen/kontrast.mjs",
+    "pruefen:vermerke": "node kern/pruefungen/vermerke.mjs",
+    "pruefen:browser": "node kern/pruefungen/browser.mjs",
+    "pruefen:ladezeit": "node kern/pruefungen/ladezeit.mjs",
+    "pruefen": "npm run pruefen:kern && npm run build && npm run pruefen:html && npm run pruefen:gate && npm run pruefen:umstellung && npm run --if-present pruefen:eigene && npm run pruefen:kontrast && npm run pruefen:vermerke && npm run pruefen:browser && npm run pruefen:ladezeit",
+    "pruefen:kern": "node kern/pruefungen/kern.mjs",
+    "pruefen:umstellung": "node kern/pruefungen/umstellung.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "3.7.8",
-    "astro": "7.5.3",
+    "astro": "7.5.4",
     "sharp": "0.35.6"
   },
   "devDependencies": {
@@ -32,6 +34,7 @@
     "playwright-core": "1.66.1"
   },
   "overrides": {
-    "domutils": "4.1.2"
+    "domutils": "4.1.2",
+    "css-what": "8.1.0"
   }
 }

@@ -1,4 +1,6 @@
-// Kontrast nach WCAG 2.x. Wird von der Grundlagen-Seite und von der Prüfung benutzt.
+// Kontrast nach WCAG 2.x, für die Website und für die Prüfung.
+import { projekt } from './projekt.mjs';
+
 const kanal = (wert) => {
   const c = wert / 255;
   return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
@@ -17,5 +19,6 @@ export function kontrast(a, b) {
 
 /** Liest die Farbtoken mit festem Hex-Wert aus dem Stylesheet. */
 export function farbtoken(css) {
-  return Object.fromEntries([...css.matchAll(/--bi-([a-z-]+):\s*(#[0-9a-f]{3,6})\b/gi)].map((t) => [t[1], t[2]]));
+  const muster = new RegExp(`--${projekt.tokenVorsatz}-([a-z-]+):\\s*(#[0-9a-f]{3,6})\\b`, 'gi');
+  return Object.fromEntries([...css.matchAll(muster)].map((t) => [t[1], t[2]]));
 }

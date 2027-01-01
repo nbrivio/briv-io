@@ -1,23 +1,23 @@
 import { z } from 'astro/zod';
 import roh from '../../inhalt/karten.json';
-import { istLive } from './stufe.js';
+import { istLive } from '../../kern/stufe.js';
 
 // Die Projektkarten der Startseite in ihrer Reihenfolge.
-// «foto» beschreibt das Bild der Vorderseite. «rueckseite» erscheint beim Wenden: was das Projekt ist,
+// «foto» beschreibt das Bild der Vorderseite. «rueckseite» erscheint beim Wenden: was das Projekt ist (zwei Sätze),
 // was Nicolas daran gemacht hat und wie weit es ist. Mit «adresse» führt die Rückseite zur Website des Projekts.
 // Foto und Logo liegen unter src/assets/karten/, die Pointe jeder Karte in src/components/Buehne.astro.
-const rueckseite = z.object({ was: z.string().min(20).max(120), gemacht: z.string().min(20).max(120), stand: z.string().min(3).max(30) });
+const rueckseite = z.object({ was: z.string().min(60).max(240), gemacht: z.string().min(20).max(120), stand: z.string().min(3).max(30) });
 
 const schema = z.object({
   // Solange hier false steht, sind die Texte der Rückseiten Entwürfe. Für die Stufe «live» müssen sie freigegeben sein.
-  rueckseitenFreigegeben: z.boolean(),
+  freigegeben: z.boolean(),
   karten: z.array(z.object({ id: z.string().regex(/^[a-z0-9-]+$/), name: z.string().min(2).max(30), foto: z.string().min(10).max(120), adresse: z.url().startsWith('https://').optional(), rueckseite })).min(2),
 });
 
 const fotos = import.meta.glob('../assets/karten/*.webp', { eager: true, import: 'default' });
 
 const daten = schema.parse(roh);
-if (istLive && !daten.rueckseitenFreigegeben) {
+if (istLive && !daten.freigegeben) {
   throw new Error('Die Texte der Kartenrückseiten sind noch nicht freigegeben (inhalt/karten.json).');
 }
 
