@@ -11,6 +11,8 @@ import flur from '../assets/karten/a-real.mp4?url';
 import mietshaus from '../assets/karten/mietblick.mp4?url';
 
 const { id } = Astro.props;
+// Versed: die zwei Platten, die auf den Stapel im Bild fallen. Je Oberseite, linke und rechte Kante.
+const stufen = [['#f9a68c', '#f4623a', '#c2431f'], ['#fff8ec', '#bfd9cc', '#9dbfaf']];
 const platten = Object.values(import.meta.glob('../assets/karten/aperozauber-*.webp', { eager: true, import: 'default' }));
 ---
 
@@ -33,5 +35,19 @@ const platten = Object.values(import.meta.glob('../assets/karten/aperozauber-*.w
         <i class="vorhang rechts" />
       </>
     )}
+    {id === 'brueckenwerk' && (
+      <>
+        <i class="licht" />
+        <i class="kugel kind" />
+        <i class="kugel gross" />
+      </>
+    )}
+    {id === 'versed' && stufen.map(([oben, links, rechts]) => (
+      <svg class="stufe" viewBox="0 0 340 200">
+        <path d="M170 0 340 85 170 170 0 85z" fill={oben} />
+        <path d="M0 85 170 170v30L0 115z" fill={links} />
+        <path d="M340 85 170 170v30l170-85z" fill={rechts} />
+      </svg>
+    ))}
   </span>
 </template>

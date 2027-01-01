@@ -24,10 +24,14 @@
   {"text": "weiss", "grund": "karte-gwunderfink", "mindestens": 4.5, "wofuer": "Rückseite gwunderfink"},
   {"text": "weiss", "grund": "karte-a-real", "mindestens": 4.5, "wofuer": "Rückseite a-real"},
   {"text": "weiss", "grund": "karte-sieunder", "mindestens": 4.5, "wofuer": "Rückseite sieunder"},
+  {"text": "weiss", "grund": "karte-brueckenwerk", "mindestens": 4.5, "wofuer": "Rückseite brueckenwerk"},
+  {"text": "weiss", "grund": "karte-versed", "mindestens": 4.5, "wofuer": "Rückseite versed"},
   {"text": "gelb", "grund": "karte-ryse", "mindestens": 3, "wofuer": "Fokusrahmen auf der Rückseite ryse"},
   {"text": "gelb", "grund": "karte-aperozauber", "mindestens": 3, "wofuer": "Fokusrahmen auf der Rückseite aperozauber"},
   {"text": "gelb", "grund": "karte-mietblick", "mindestens": 3, "wofuer": "Fokusrahmen auf der Rückseite mietblick"},
   {"text": "gelb", "grund": "karte-gwunderfink", "mindestens": 3, "wofuer": "Fokusrahmen auf der Rückseite gwunderfink"},
   {"text": "gelb", "grund": "karte-a-real", "mindestens": 3, "wofuer": "Fokusrahmen auf der Rückseite a-real"},
-  {"text": "gelb", "grund": "karte-sieunder", "mindestens": 3, "wofuer": "Fokusrahmen auf der Rückseite sieunder"}
+  {"text": "gelb", "grund": "karte-sieunder", "mindestens": 3, "wofuer": "Fokusrahmen auf der Rückseite sieunder"},
+  {"text": "gelb", "grund": "karte-brueckenwerk", "mindestens": 3, "wofuer": "Fokusrahmen auf der Rückseite brueckenwerk"},
+  {"text": "gelb", "grund": "karte-versed", "mindestens": 3, "wofuer": "Fokusrahmen auf der Rückseite versed"}
 ]

@@ -12,4 +12,6 @@ Was über Fotos, Filme und Logos auf der Startseite bekannt ist. «Offen» heiss
 | `ryse.webp` | Werkstatt mit einer Person, von hinten | laut Entscheid 32 aus der Website des Projekts | offen, auch die Zustimmung der Person |
 | `gwunderfink.webp` | Bergsee | laut Entscheid 32 aus der Website des Projekts | offen |
 | `sieunder.webp`, `sieunder-2.webp` | Laden in Amriswil | Website von Sie&Er Dessous, eigene Aufnahmen des Ladens | Verwendung auf dieser Seite offen |
-| `logo-*` | Logos der Projekte | die jeweiligen Marken | Verwendung bei Apérozauber und Sie&Er offen |
+| `brueckenwerk.webp` | Raum in Bremgarten, ohne Personen | Website von Brückenwerk (`raum-1`) | Verwendung auf dieser Seite offen |
+| `versed.webp` | Platten vor Glas | gezeichnet nach der Marke Versed | eigenes Werk |
+| `logo-*` | Logos der Projekte | die jeweiligen Marken | Verwendung bei Apérozauber, Sie&Er und Brückenwerk offen |

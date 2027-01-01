@@ -1,0 +1,46 @@
+---
+// Die letzte Karte: Acht Punkte stehen für die acht Projekte. Beim Darüberfahren laufen alle Fäden bei «ich» zusammen.
+import { karten } from '../inhalt/karten.js';
+import { texte } from '../inhalt/texte.js';
+
+const ich = texte.ich;
+const mitte = [50, 87];
+const orte = [[14, 71, 5], [31, 63, 3.6], [52, 61.5, 4.4], [73, 66, 5.2], [89, 80, 4], [73, 101, 4.4], [50, 114, 3.8], [27, 102, 4.8]];
+const punkte = karten.slice(0, orte.length).map((k, i) => ({ id: k.id, x: orte[i][0], y: orte[i][1], r: orte[i][2] }));
+---
+
+<li class="karte k-ich">
+  <div class="dreher">
+    <button type="button" class="vorn" aria-expanded="false" aria-controls="rueck-ich">
+      <template class="vorrat">
+        <span class="buehne" aria-hidden="true">
+          <svg viewBox="0 0 100 125">
+            {punkte.map((p) => <path class="faden" pathLength="1" d={`M${mitte} L${p.x},${p.y}`} />)}
+            {punkte.map((p, i) => {
+              const n = punkte[(i + 1) % punkte.length];
+              return <path class="faden ring" pathLength="1" d={`M${p.x},${p.y} L${n.x},${n.y}`} />;
+            })}
+          </svg>
+        </span>
+      </template>
+      <span class="frage">{ich.frage.map((zeile) => <><span>{zeile}</span>{' '}</>)}</span>
+      <span class="verborgen">Karte wenden</span>
+      <svg class="netz" viewBox="0 0 100 125" aria-hidden="true">
+        {punkte.map((p) => <circle class="punkt" fill={`var(--bi-karte-${p.id})`} cx={p.x} cy={p.y} r={p.r} />)}
+        <circle class="kern" cx={mitte[0]} cy={mitte[1]} r="11.5" />
+        <text x={mitte[0]} y={mitte[1] + 2.9}>ich</text>
+      </svg>
+      <span class="knopf" aria-hidden="true"></span>
+    </button>
+    <div class="hinten" id="rueck-ich">
+      <h2>{ich.name}</h2>
+      <p>{ich.was}</p>
+      <h3>{ich.titel}</h3>
+      <p>{ich.weiter}</p>
+      <p class="stand">{ich.stand}</p>
+      <p class="verweis"><a href={ich.adresse} target="_blank" rel="me noopener" aria-label={`${ich.verweis}, in neuem Fenster`}>{ich.verweis}</a></p>
+      <button type="button" class="zurueck" aria-label="Karte zurückwenden"><span class="knopf"></span></button>
+    </div>
+    <button type="button" class="ruhe" aria-label="Bewegung anhalten"><span class="knopf"></span></button>
+  </div>
+</li>

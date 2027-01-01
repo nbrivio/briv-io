@@ -6,7 +6,7 @@ Was vor dem Livegang entschieden oder geliefert sein muss. Erledigtes wandert na
 
 1. **a—real und Versed Academy:** je Titel, ein Satz zum Zweck, die Frage dahinter, ein kurzer Beschrieb, Art und Stand. Bis dahin sind beide angekündigt.
 2. **Stand jedes Kapitels bestätigen.** Gesetzt ist: ryse «Live», mietblick «In Arbeit», Sie&Er Dessous «Live», Gwunderfink «Experiment», Apérozauber «Live» (bestätigt am 31.12.2026).
-3. **Adressen der Projekte.** Alle Karten sind verlinkt ausser a—real, bei a—real ist offen, ob die Adresse öffentlich werden soll.
+3. **Adressen der Projekte.** Alle Karten sind verlinkt ausser a—real, Brückenwerk und Versed. Brückenwerk bekommt den Link mit der Umstellung der Domain, Versed hat keine öffentliche Adresse, bei a—real ist offen, ob die Adresse öffentlich werden soll.
 4. **Alle Texte gegenlesen** und `freigegeben` in `inhalt/projekte.json` auf `true` setzen. Die Texte der Startseite und der Karten sind freigegeben.
 5. **Kapitelseiten vertiefen.** Sie tragen heute Frage, Beschrieb und Schild. Für die Suche lohnt je Kapitel ein zweiter und dritter Takt (was auf dem Spiel stand, was sich geändert hat), sobald Bilder da sind.
 
@@ -16,7 +16,7 @@ Was vor dem Livegang entschieden oder geliefert sein muss. Erledigtes wandert na
 7. **Kapitelbilder in voller Grösse,** quer für grosse Schirme, hoch für Handys. Für Sie&Er Dessous, Apérozauber, a—real und Versed Academy fehlt das Motiv ganz.
 
 8a. **a—real: Logo in Weiss.** Bis dahin steht der Name in der Titelschrift.
-8b. **Karten für Versed Academy und «Bewerbung neu gedacht»:** Foto oder Film, Logo in Weiss und die drei Angaben der Rückseite. Für a—real fehlt die Adresse.
+8b. **Karte für «Bewerbung neu gedacht»:** Foto oder Film, Logo in Weiss und die drei Angaben der Rückseite. Für a—real fehlt die Adresse.
 
 8e. **Rechte an Bildern und Logos** in `docs/bilder.md` ergänzen, wo «offen» steht.
 

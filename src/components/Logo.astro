@@ -5,6 +5,8 @@ import ryse from '../assets/karten/logo-ryse.svg?url';
 import sieunder from '../assets/karten/logo-sieunder.svg?url';
 import gwunderfink from '../assets/karten/logo-gwunderfink.webp';
 import mietblick from '../assets/karten/logo-mietblick.webp';
+import brueckenwerk from '../assets/karten/logo-brueckenwerk.webp';
+import versed from '../assets/karten/logo-versed.webp';
 import aperozauber from '../assets/karten/logo-aperozauber.webp';
 
 const { id, name } = Astro.props;
@@ -17,3 +19,5 @@ const { id, name } = Astro.props;
 {/* Der Punkt ist einzeln gesetzt, weil er springen kann. */}
 {id === 'mietblick' && <span class="logo"><Image src={mietblick} alt="" width={640} loading="lazy" /><b /></span>}
 {id === 'a-real' && <span class="logo wort" aria-hidden="true">{name}</span>}
+{id === 'brueckenwerk' && <Image class="logo" src={brueckenwerk} alt="" width={640} loading="lazy" />}
+{id === 'versed' && <Image class="logo" src={versed} alt="" width={640} loading="lazy" />}

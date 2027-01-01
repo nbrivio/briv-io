@@ -7,6 +7,7 @@ import { pfad } from '../../kern/pfad.js';
 <footer class="fuss">
   <ul>
     <li><a href={`mailto:${betrieb.email}`}>{betrieb.email}</a></li>
+    <li><a href={texte.ich.adresse} rel="me noopener">LinkedIn</a></li>
     {rechtsseiten.map((recht) => <li><a href={pfad(`/${recht}/`)}>{texte[recht].titel}</a></li>)}
   </ul>
 </footer>
