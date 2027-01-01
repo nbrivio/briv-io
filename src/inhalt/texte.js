@@ -18,7 +18,7 @@ const schema = z.object({
   }),
   // Die letzte Karte der Startseite zeigt die Person hinter den Projekten und führt zu LinkedIn.
   ich: z.object({
-    frage: z.array(z.string().min(2).max(10)).length(3),
+    foto: z.string().min(10).max(120),
     name: z.string().min(2).max(30),
     was: z.string().min(60).max(240),
     titel,

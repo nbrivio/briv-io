@@ -82,7 +82,7 @@
   .k-sieunder { --marke: var(--bi-karte-sieunder); }
   .k-brueckenwerk { --marke: var(--bi-karte-brueckenwerk); }
   .k-versed { --marke: var(--bi-karte-versed); }
-  .k-ich { --marke: var(--bi-gelb); }
+  .k-ich { --marke: var(--bi-karte-ich); }
 
   .vorn {
     position: relative;
@@ -509,82 +509,17 @@
     86%, 100% { transform: translateY(-112cqw); }
   }
 
-  /* Ich: Die Punkte sind die Projekte. Alle Fäden laufen in der Mitte zusammen, dann verbinden sich die Punkte untereinander. */
-  .k-ich .vorn,
-  .k-ich .hinten { color: var(--bi-nacht); }
-  .k-ich .vorn::before { content: none; }
+  /* Ich: Das Abendlicht wandert langsam über die Wand und wird wärmer. */
+  .k-ich .wort {
+    width: min-content;
+    font-size: 17cqw;
+    line-height: 0.94;
+    text-align: center;
+    white-space: normal;
+  }
+  .k-ich .zwei { inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.4s var(--kurve); }
+  .k-ich.an .zwei { opacity: 1; }
   .k-ich .buehne { z-index: 0; }
-  /* Die weissen Zeichen werden auf Gelb schwarz. */
-  .k-ich .knopf { filter: invert(1); }
-  .k-ich .verweis a { background: var(--bi-nacht); color: var(--bi-gelb); }
-  .k-ich .hinten :focus-visible { outline-color: var(--bi-nacht); }
-  .frage {
-    position: absolute;
-    z-index: 3;
-    left: 8.5cqw;
-    top: 8.5cqw;
-    font: 700 15.5cqw / 0.94 var(--bi-font-titel);
-    letter-spacing: -0.05em;
-    text-align: left;
-  }
-  .frage span { display: block; }
-  .netz,
-  .k-ich .buehne svg {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-  }
-  .netz { z-index: 1; }
-  .netz text {
-    fill: var(--bi-gelb);
-    font: 700 9.5px / 1 var(--bi-font-titel);
-    letter-spacing: -0.04em;
-    text-anchor: middle;
-  }
-  .kern { fill: var(--bi-nacht); }
-  .punkt,
-  .kern { transform-box: fill-box; transform-origin: center; }
-  .faden {
-    fill: none;
-    stroke: var(--bi-nacht);
-    stroke-width: 0.9;
-    stroke-dasharray: 1;
-    stroke-dashoffset: 1;
-  }
-  .ring { stroke-width: 0.5; }
-  :is(.faden, .punkt):nth-child(8n + 1) { --i: 0; }
-  :is(.faden, .punkt):nth-child(8n + 2) { --i: 1; }
-  :is(.faden, .punkt):nth-child(8n + 3) { --i: 2; }
-  :is(.faden, .punkt):nth-child(8n + 4) { --i: 3; }
-  :is(.faden, .punkt):nth-child(8n + 5) { --i: 4; }
-  :is(.faden, .punkt):nth-child(8n + 6) { --i: 5; }
-  :is(.faden, .punkt):nth-child(8n + 7) { --i: 6; }
-  :is(.faden, .punkt):nth-child(8n + 8) { --i: 7; }
-  .an .faden { animation: faden 5s calc(var(--i) * 0.11s) infinite both; }
-  .an .ring { animation-delay: calc(1.3s + var(--i) * 0.09s); animation-name: ring; }
-  .an .punkt { animation: treffer 5s calc(var(--i) * 0.11s) infinite both; }
-  .an .kern { animation: puls 5s infinite; }
-  @keyframes faden {
-    0% { stroke-dashoffset: 1; animation-timing-function: cubic-bezier(0.3, 0, 0.2, 1); }
-    10%, 76% { stroke-dashoffset: 0; animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.4); }
-    84%, 100% { stroke-dashoffset: 1; }
-  }
-  @keyframes ring {
-    0% { stroke-dashoffset: 1; }
-    9%, 48% { stroke-dashoffset: 0; }
-    54%, 100% { stroke-dashoffset: 1; }
-  }
-  @keyframes treffer {
-    0%, 6% { transform: none; }
-    11% { transform: scale(1.4); }
-    17%, 100% { transform: none; }
-  }
-  @keyframes puls {
-    0%, 20% { transform: none; }
-    26% { transform: scale(1.12); }
-    34%, 100% { transform: none; }
-  }
 
   /* Die Zugabe */
   .zugabe:not([hidden]) {
