@@ -19,7 +19,7 @@ export async function browser({ b, browser, adresse, breiten }) {
     await knopf(2).tap();
     await zurMitte(4);
     await fenster.waitForTimeout(600);
-    const laeuft = await fenster.evaluate(() => document.querySelectorAll('.karte.an').length + [...document.querySelectorAll('.buehne video')].filter((v) => !v.paused).length + document.getAnimations().filter((a) => a.effect.getTiming().iterations === Infinity).length);
+    const laeuft = await fenster.evaluate(() => document.querySelectorAll('.karte.an').length + [...document.querySelectorAll('.buehne video')].filter((v) => !v.paused).length + document.getAnimations().filter((a) => a.effect.getTiming().iterations === Infinity && a.playState === 'running').length);
     if (laeuft > 0) b.melde(ort, 'nach dem Anhalten bewegt sich noch etwas');
     if ((await knopf(4).getAttribute('aria-label')) !== 'Bewegung starten') b.melde(ort, 'der Knopf sagt nicht, dass er wieder startet');
     await knopf(4).tap();

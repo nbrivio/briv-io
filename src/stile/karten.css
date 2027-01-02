@@ -490,7 +490,8 @@
   /* Versed: Wissen stapelt sich. Auf die drei Platten im Bild fallen zwei weitere, das Logo macht Platz. */
   .k-versed .logo { width: 68%; top: 38%; }
   .k-versed .vorn::before { background: linear-gradient(transparent 70%, rgb(0 0 0 / 0.3)); }
-  .k-versed.an .logo { transform: translateY(-20cqw) scale(0.94); }
+  /* Hier bleibt alles ruhig stehen, nur die Platten bewegen sich. */
+  .k-versed.an .dreher { transform: none; }
   .k-versed .buehne { z-index: 0; }
   .stufe {
     left: 20.37%;
@@ -509,7 +510,8 @@
     86%, 100% { transform: translateY(-112cqw); }
   }
 
-  /* Ich: Das Abendlicht wandert langsam über die Wand und wird wärmer. */
+  /* Ich: Die zwei Schwalben aus dem Logo fliegen zum Rand hinaus und kommen auf der anderen Seite wieder herein. Alles beginnt genau dort,
+     wo das ruhende Bild steht. Verlässt der Zeiger die Karte, hält die Bewegung an und blendet aus, statt zurückzuspringen. */
   .k-ich .wort {
     width: min-content;
     font-size: 17cqw;
@@ -517,9 +519,27 @@
     text-align: center;
     white-space: normal;
   }
-  .k-ich .zwei { inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.4s var(--kurve); }
-  .k-ich.an .zwei { opacity: 1; }
-  .k-ich .buehne { z-index: 0; }
+  .k-ich .buehne { z-index: 0; opacity: 0; transition: opacity 600ms; }
+  .k-ich.an .buehne { opacity: 1; }
+  .himmel { inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  /* Lage und Grösse stimmen mit ich.webp überein: Mitte bei 69 und 20, 35 und 93 Prozent der Kartenbreite. */
+  .flug { left: 44cqw; top: -0.85cqw; width: 50cqw; aspect-ratio: 1036 / 864; animation: runde 6s infinite; }
+  .flug + .flug { left: 4cqw; top: 67.15cqw; width: 62cqw; scale: -1 1; animation-delay: 1.3s; }
+  .schwalbe { position: absolute; inset: 0; rotate: -4deg; }
+  .flug + .flug .schwalbe { rotate: -2deg; }
+  .schwalbe img { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .fluegel { transform-origin: 82% 71%; animation: schlag 0.9s ease-in-out infinite alternate; }
+  .fluegel + .fluegel { transform-origin: 67% 74%; animation-name: schlag-links; }
+  .flug + .flug .fluegel { animation-duration: 1.05s; }
+  .k-ich:not(.an) :is(.flug, .fluegel) { animation-play-state: paused; }
+  @keyframes runde {
+    0%, 6% { transform: none; animation-timing-function: cubic-bezier(0.55, 0, 0.85, 0.5); }
+    46% { transform: translate(-106cqw, -12cqw) rotate(5deg); animation-timing-function: step-end; }
+    46.1% { transform: translate(74cqw, 12cqw) rotate(5deg); animation-timing-function: cubic-bezier(0.15, 0.5, 0.3, 1); }
+    94%, 100% { transform: none; }
+  }
+  @keyframes schlag { to { transform: rotate(6deg); } }
+  @keyframes schlag-links { to { transform: rotate(-6deg); } }
 
   /* Die Zugabe */
   .zugabe:not([hidden]) {

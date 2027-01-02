@@ -14,5 +14,5 @@ Was über Fotos, Filme und Logos auf der Startseite bekannt ist. «Offen» heiss
 | `sieunder.webp`, `sieunder-2.webp` | Laden in Amriswil | Website von Sie&Er Dessous, eigene Aufnahmen des Ladens | Verwendung auf dieser Seite offen |
 | `brueckenwerk.webp` | Raum in Bremgarten, ohne Personen | Website von Brückenwerk (`raum-1`) | Verwendung auf dieser Seite offen |
 | `versed.webp` | Platten vor Glas | gezeichnet nach der Marke Versed | eigenes Werk |
-| `ich.webp`, `ich-2.webp` | Abendlicht durch ein Fenster auf einer Wand | gezeichnet für diese Seite | eigenes Werk |
+| `ich.webp`, `ich-*.webp` | Schwalbe aus dem Logo vor Abendhimmel | Logo briv—io (`briv-io-schwalben.png`) | eigenes Werk |
 | `logo-*` | Logos der Projekte | die jeweiligen Marken | Verwendung bei Apérozauber, Sie&Er und Brückenwerk offen |

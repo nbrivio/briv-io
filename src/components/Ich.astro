@@ -1,8 +1,11 @@
 ---
-// Die letzte Karte zeigt, wer dahintersteht. Aufbau wie bei den Projekten, als Pointe wandert das Abendlicht über die Wand.
+// Die letzte Karte zeigt, wer dahintersteht. Aufbau wie bei den Projekten. Als Pointe ziehen die zwei Schwalben aus dem Logo eine Runde.
 import { Image } from 'astro:assets';
-import licht from '../assets/karten/ich.webp';
-import spaeter from '../assets/karten/ich-2.webp';
+import bild from '../assets/karten/ich.webp';
+import himmel from '../assets/karten/ich-himmel.webp';
+import koerper from '../assets/karten/ich-koerper.webp';
+import links from '../assets/karten/ich-fluegel-links.webp';
+import rechts from '../assets/karten/ich-fluegel-rechts.webp';
 import { texte } from '../inhalt/texte.js';
 
 const ich = texte.ich;
@@ -11,9 +14,18 @@ const ich = texte.ich;
 <li class="karte k-ich">
   <div class="dreher">
     <button type="button" class="vorn" aria-expanded="false" aria-controls="rueck-ich" aria-label={`${ich.name}: Karte wenden`}>
-      <Image class="foto" src={licht} alt={ich.foto} widths={[360, 480, 720, 1080]} sizes="(max-width: 600px) 92vw, (max-width: 980px) 46vw, 31vw" quality={66} loading="lazy" fetchpriority="low" decoding="async" />
+      <Image class="foto" src={bild} alt={ich.foto} widths={[360, 480, 720, 1080]} sizes="(max-width: 600px) 92vw, (max-width: 980px) 46vw, 31vw" quality={66} loading="lazy" fetchpriority="low" decoding="async" />
       <template class="vorrat">
-        <span class="buehne" aria-hidden="true"><Image class="zwei" src={spaeter} alt="" width={720} quality={68} loading="eager" /></span>
+        <span class="buehne" aria-hidden="true">
+          <Image class="himmel" src={himmel} alt="" width={360} quality={80} loading="eager" />
+          {[1, 2].map(() => (
+            <span class="flug"><span class="schwalbe">
+              <Image class="fluegel" src={rechts} alt="" width={480} quality={80} loading="eager" />
+              <Image class="fluegel" src={links} alt="" width={480} quality={80} loading="eager" />
+              <Image src={koerper} alt="" width={480} quality={80} loading="eager" />
+            </span></span>
+          ))}
+        </span>
       </template>
       <span class="logo wort" aria-hidden="true">{ich.name}</span>
       <span class="knopf" aria-hidden="true"></span>
