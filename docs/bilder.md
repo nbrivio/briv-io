@@ -15,4 +15,5 @@ Was über Fotos, Filme und Logos auf der Startseite bekannt ist. «Offen» heiss
 | `brueckenwerk.webp` | Raum in Bremgarten, ohne Personen | Website von Brückenwerk (`raum-1`) | Verwendung auf dieser Seite offen |
 | `versed.webp` | Platten vor Glas | gezeichnet nach der Marke Versed | eigenes Werk |
 | `ich.webp`, `ich-*.webp` | Schwalbe aus dem Logo vor Abendhimmel | Logo briv—io (`briv-io-schwalben.png`) | eigenes Werk |
+| `blick-*.webp` | Bilder zum Ansehen auf den Rückseiten | Bildschirmfotos der Websites der Projekte, Stand 2. Jan. 27, ohne Modelfotos von Marken. Karte mit Nachweis OpenStreetMap | wie das jeweilige Projekt |
 | `logo-*` | Logos der Projekte | die jeweiligen Marken | Verwendung bei Apérozauber, Sie&Er und Brückenwerk offen |

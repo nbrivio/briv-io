@@ -12,7 +12,8 @@ export const projekt = {
   schreibweisen: [['briv-io|Briv-io|Brivio Studio', 'Marke falsch geschrieben, richtig ist «briv—io»'], ['Website OS|Operation Center|Command Center|Prüfpunkt', 'interner Begriff, den Besucher nicht verstehen']],
   interneSeiten: [],
   // Neun Karten mit Text auf beiden Seiten statt sechs (Entscheid 47). Gepackt sind es 11 kB.
-  htmlGrenze: 43_000,
+  // Dazu Bilder zum Ansehen auf den Rückseiten (Entscheid 48).
+  htmlGrenze: 48_000,
   // Jede öffentliche Seite. Aus den Quellen entsteht das Änderungsdatum in der Sitemap.
   // Werden die Kapitel öffentlich (inhalt/projekte.json), gehört jede Kapitelseite hierher.
   seiten: [
