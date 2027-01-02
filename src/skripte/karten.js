@@ -58,11 +58,52 @@ if (raster) {
     const vorn = karte.querySelector('.vorn');
     const hinten = karte.querySelector('.hinten');
     if (auf) halte(karte);
+    else zeige(karte, false);
     karte.classList.toggle('gewendet', auf);
     vorn.setAttribute('aria-expanded', String(auf));
     hinten.inert = !auf;
     if (fokus) (auf ? hinten.querySelector('a, button') : vorn).focus({ preventScroll: true });
     vorn.inert = auf;
+  }
+
+  // Ansehen: Die Bilder kommen erst beim ersten Tippen aus dem Vorrat. Wischen, Pfeile und Pfeiltasten blättern.
+  function zeige(karte, auf) {
+    const hinten = karte.querySelector('.hinten');
+    const vorrat = hinten.querySelector('.blicke-vorrat');
+    if (vorrat) {
+      if (!auf) return;
+      const blicke = document.importNode(vorrat.content, true).firstElementChild;
+      vorrat.replaceWith(blicke);
+      const reihe = blicke.querySelector('ul');
+      const [zurueck, weiter] = blicke.querySelectorAll('button');
+      // Bei einem einzigen Bild gibt es nichts zu blättern.
+      if (weiter) {
+        const anzahl = reihe.children.length;
+        const stelle = () => Math.round(reihe.scrollLeft / (reihe.clientWidth || 1));
+        const melde = () => {
+          const n = stelle();
+          const text = `${n + 1}/${anzahl}`;
+          const zahl = blicke.querySelector('span');
+          if (zahl.textContent !== text) zahl.textContent = text;
+          zurueck.setAttribute('aria-disabled', String(n === 0));
+          weiter.setAttribute('aria-disabled', String(n === anzahl - 1));
+        };
+        const gehe = (schritt) => reihe.scrollTo({ left: (stelle() + schritt) * reihe.clientWidth, behavior: ruhig.matches ? 'instant' : 'smooth' });
+        zurueck.addEventListener('click', () => gehe(-1));
+        weiter.addEventListener('click', () => gehe(1));
+        reihe.addEventListener('scroll', melde, { passive: true });
+        melde();
+      }
+    }
+    const blicke = hinten.querySelector('.blicke');
+    if (!blicke) return;
+    blicke.hidden = !auf;
+    hinten.classList.toggle('zeigt', auf);
+    hinten.querySelector('.zurueck').setAttribute('aria-label', auf ? 'Zurück zum Text' : 'Karte zurückwenden');
+    if (auf) {
+      blicke.querySelector('ul').scrollLeft = 0;
+      blicke.querySelector('ul').focus({ preventScroll: true });
+    }
   }
 
   karten.forEach((karte) => {
@@ -78,7 +119,16 @@ if (raster) {
       wende(karte, true, true);
     });
     hinten.addEventListener('click', (e) => {
-      if (e.target.closest('a')) return;
+      if (e.target.closest('a, .blicke')) return;
+      if (e.target.closest('.ansehen')) {
+        zeige(karte, true);
+        return;
+      }
+      if (hinten.classList.contains('zeigt')) {
+        zeige(karte, false);
+        hinten.querySelector('.ansehen').focus({ preventScroll: true });
+        return;
+      }
       vorn.inert = false;
       wende(karte, false, true);
     });
