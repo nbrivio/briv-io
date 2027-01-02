@@ -264,11 +264,13 @@
     font-weight: 600;
     cursor: pointer;
   }
+  /* Ohne Website ist «Ansehen» der einzige Knopf und sieht aus wie sonst «Website öffnen». */
+  .ansehen:only-child { margin-left: 0; border-color: #fff; background: #fff; color: var(--marke); }
   /* Auf schmalen Karten steht «Ansehen» über «Website öffnen», damit nichts unter den runden Knopf gerät. */
   @container (max-width: 335px) {
     .verweis:has(.ansehen) { display: flex; flex-direction: column-reverse; align-items: flex-start; gap: 8px; }
     .verweis .ansehen { margin-left: 0; }
-    .hinten:has(.ansehen) { padding-bottom: calc(6.5cqw + 2 * 44px + 8px + 3.5cqw); }
+    .hinten:has(a + .ansehen) { padding-bottom: calc(6.5cqw + 2 * 44px + 8px + 3.5cqw); }
   }
   .hinten.zeigt > :not(.blicke, .zurueck) { display: none; }
   .blicke {

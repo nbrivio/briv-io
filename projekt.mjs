@@ -13,7 +13,7 @@ export const projekt = {
   interneSeiten: [],
   // Neun Karten mit Text auf beiden Seiten statt sechs (Entscheid 47). Gepackt sind es 11 kB.
   // Dazu Bilder zum Ansehen auf den Rückseiten (Entscheid 48).
-  htmlGrenze: 48_000,
+  htmlGrenze: 54_000,
   // Jede öffentliche Seite. Aus den Quellen entsteht das Änderungsdatum in der Sitemap.
   // Werden die Kapitel öffentlich (inhalt/projekte.json), gehört jede Kapitelseite hierher.
   seiten: [

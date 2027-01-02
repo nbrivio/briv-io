@@ -29,11 +29,11 @@ const s = texte.start;
             <h3>Was ich gemacht habe</h3>
             <p>{k.rueckseite.gemacht}</p>
             <p class="stand">{k.rueckseite.stand}</p>
-            {k.adresse && <p class="verweis"><a href={k.adresse} target="_blank" rel="noopener" aria-label={`Website öffnen: ${k.name}, in neuem Fenster`}>Website öffnen</a>{k.blicke.length > 0 && <button type="button" class="ansehen" aria-label={`Bilder ansehen: ${k.name}`}>Ansehen</button>}</p>}
+            {(k.adresse || k.blicke.length > 0) && <p class="verweis">{k.adresse && <a href={k.adresse} target="_blank" rel="noopener" aria-label={`Website öffnen: ${k.name}, in neuem Fenster`}>Website öffnen</a>}{k.blicke.length > 0 && <button type="button" class="ansehen" aria-label={`Bilder ansehen: ${k.name}`}>Ansehen</button>}</p>}
             {k.blicke.length > 0 && (
               <template class="blicke-vorrat"><div class="blicke" role="group" aria-label={`Bilder: ${k.name}`}>
-                <ul tabindex="0" aria-label="Bilder zum Wischen">{k.blicke.map((b) => (<li><Image src={b.bild} alt={b.alt} width={720} quality={76} loading="eager" /></li>))}</ul>
-                <p class="blaettern"><button type="button" aria-label="Voriges Bild"></button><span aria-live="polite"></span><button type="button" aria-label="Nächstes Bild"></button></p>
+                <ul tabindex="0" aria-label={k.blicke.length > 1 ? 'Bilder zum Wischen' : 'Bild'}>{k.blicke.map((b) => (<li><Image src={b.bild} alt={b.alt} width={720} quality={76} loading="eager" /></li>))}</ul>
+                {k.blicke.length > 1 && <p class="blaettern"><button type="button" aria-label="Voriges Bild"></button><span aria-live="polite"></span><button type="button" aria-label="Nächstes Bild"></button></p>}
               </div></template>
             )}
             <button type="button" class="zurueck" aria-label="Karte zurückwenden"><span class="knopf"></span></button>

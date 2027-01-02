@@ -76,21 +76,24 @@ if (raster) {
       vorrat.replaceWith(blicke);
       const reihe = blicke.querySelector('ul');
       const [zurueck, weiter] = blicke.querySelectorAll('button');
-      const anzahl = reihe.children.length;
-      const stelle = () => Math.round(reihe.scrollLeft / (reihe.clientWidth || 1));
-      const melde = () => {
-        const n = stelle();
-        const text = `${n + 1}/${anzahl}`;
-        const zahl = blicke.querySelector('span');
-        if (zahl.textContent !== text) zahl.textContent = text;
-        zurueck.setAttribute('aria-disabled', String(n === 0));
-        weiter.setAttribute('aria-disabled', String(n === anzahl - 1));
-      };
-      const gehe = (schritt) => reihe.scrollTo({ left: (stelle() + schritt) * reihe.clientWidth, behavior: ruhig.matches ? 'instant' : 'smooth' });
-      zurueck.addEventListener('click', () => gehe(-1));
-      weiter.addEventListener('click', () => gehe(1));
-      reihe.addEventListener('scroll', melde, { passive: true });
-      melde();
+      // Bei einem einzigen Bild gibt es nichts zu blättern.
+      if (weiter) {
+        const anzahl = reihe.children.length;
+        const stelle = () => Math.round(reihe.scrollLeft / (reihe.clientWidth || 1));
+        const melde = () => {
+          const n = stelle();
+          const text = `${n + 1}/${anzahl}`;
+          const zahl = blicke.querySelector('span');
+          if (zahl.textContent !== text) zahl.textContent = text;
+          zurueck.setAttribute('aria-disabled', String(n === 0));
+          weiter.setAttribute('aria-disabled', String(n === anzahl - 1));
+        };
+        const gehe = (schritt) => reihe.scrollTo({ left: (stelle() + schritt) * reihe.clientWidth, behavior: ruhig.matches ? 'instant' : 'smooth' });
+        zurueck.addEventListener('click', () => gehe(-1));
+        weiter.addEventListener('click', () => gehe(1));
+        reihe.addEventListener('scroll', melde, { passive: true });
+        melde();
+      }
     }
     const blicke = hinten.querySelector('.blicke');
     if (!blicke) return;

@@ -15,7 +15,11 @@ Was über Fotos, Filme und Logos auf der Startseite bekannt ist. «Offen» heiss
 | `brueckenwerk.webp` | Raum in Bremgarten, ohne Personen | Website von Brückenwerk (`raum-1`) | Verwendung auf dieser Seite offen |
 | `versed.webp` | Platten vor Glas | gezeichnet nach der Marke Versed | eigenes Werk |
 | `ich.webp`, `ich-*.webp` | Schwalbe aus dem Logo vor Abendhimmel | Logo briv—io (`briv-io-schwalben.png`) | eigenes Werk |
+| `blick-a-real-1.webp` | Ansicht «Areal» der App | Bildschirmfoto von Nicolas vom 2. Jan. 27, untere Navigation entfernt | eigenes Werk |
 | `blick-ryse-*.webp` | Startseite, Finanzen und Rechnung der App | Bildschirmfotos von Nicolas vom 2. Jan. 27 mit Beispieldaten, Statusleiste entfernt | eigenes Werk |
-| `blick-sieunder-1.webp` | Ecke im Laden | Website von Sie&Er | wie das Projekt |
+| `blick-sieunder-1.webp` | Startseite der neuen Website, Aufnahme Marie Jo | Bildschirmfoto der Website auf ausdrücklichen Wunsch von Nicolas (2. Jan. 27) | Bildfreigabe gilt für die Website von Sie&Er, Verwendung hier klärt Nicolas |
+| `blick-versed-*.webp` | Einstieg, Heute, Curriculum | Prototyp Versed, Navigation ausgeblendet | eigenes Werk |
+| `blick-mietblick-*.webp` | Zuhause, Kündigen, Wohnung | App-Ansichten der Website von mietblick mit Testdaten | eigenes Werk |
+| `blick-aperozauber-*.webp`, `blick-gwunderfink-*.webp`, `blick-brueckenwerk-*.webp` | je drei Stellen der Startseite | Bildschirmfotos der Websites, feste Leisten ausgeblendet | wie das Projekt |
 | `blick-*.webp` | Bilder zum Ansehen auf den Rückseiten | Bildschirmfotos der Websites der Projekte, Stand 2. Jan. 27, ohne Modelfotos von Marken. Karte mit Nachweis OpenStreetMap | wie das jeweilige Projekt |
 | `logo-*` | Logos der Projekte | die jeweiligen Marken | Verwendung bei Apérozauber, Sie&Er und Brückenwerk offen |

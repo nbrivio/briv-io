@@ -54,8 +54,11 @@ export async function browser({ b, browser, adresse, breiten }) {
       // Ansehen: Die Bilder laden, der Pfeil blättert, der runde Knopf führt zum Text zurück.
       if (await karte.locator('.ansehen').count()) {
         await karte.locator('.ansehen').click();
-        await karte.locator('.blaettern button').last().click();
-        const blaettert = await fenster.waitForFunction((k) => k.querySelector('.blaettern span').textContent.startsWith('2/') && [...k.querySelectorAll('.blicke img')].every((i) => i.naturalWidth > 0), await karte.elementHandle(), { timeout: 5000 }).catch(() => null);
+        // Mehrere Bilder lassen sich blättern, bei einem einzigen gibt es keine Pfeile.
+        const mehrere = (await karte.locator('.blicke li').count()) > 1;
+        if (mehrere) await karte.locator('.blaettern button').last().click();
+        else if (await karte.locator('.blaettern').count()) b.melde(ort, `ein einzelnes Bild zeigt Pfeile zum Blättern: ${wer}`);
+        const blaettert = await fenster.waitForFunction((k) => (k.querySelector('.blaettern span')?.textContent ?? '2/').startsWith('2/') && [...k.querySelectorAll('.blicke img')].every((i) => i.naturalWidth > 0), await karte.elementHandle(), { timeout: 5000 }).catch(() => null);
         if (!blaettert) b.melde(ort, `die Bilder lassen sich nicht blättern: ${wer}`);
         await karte.locator('.zurueck').click();
         if (!(await karte.locator('.stand').isVisible())) b.melde(ort, `der runde Knopf führt nicht zum Text zurück: ${wer}`);
