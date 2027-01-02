@@ -46,7 +46,7 @@ export async function browser({ b, browser, adresse, breiten }) {
       const offen = await karte.evaluate((k) => {
         const h = k.querySelector('.hinten');
         const unten = h.querySelector('.zurueck').getBoundingClientRect().top;
-        return { gewendet: k.classList.contains('gewendet'), fokus: h.contains(document.activeElement), voll: h.querySelector('.stand').getBoundingClientRect().bottom > unten };
+        return { gewendet: k.classList.contains('gewendet'), fokus: h.contains(document.activeElement), voll: [...h.querySelectorAll(':scope > p:not(.verweis)')].at(-1).getBoundingClientRect().bottom > unten };
       });
       if (!offen.gewendet) b.melde(ort, `ein Klick wendet die Karte nicht: ${wer}`);
       if (!offen.fokus) b.melde(ort, `der Fokus liegt nach dem Wenden nicht auf der Rückseite: ${wer}`);

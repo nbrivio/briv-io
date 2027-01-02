@@ -168,6 +168,8 @@
     background: none;
     cursor: pointer;
   }
+  /* Auf der Rückseite ohne Ring, damit er nicht mit dem Knopf links wetteifert. */
+  .zurueck .knopf { border-color: transparent; }
   /* Nur ohne Maus: Dort spielen die Karten von selbst, also braucht es einen Halt. */
   .ruhe { display: none; }
   @media (hover: none) and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
@@ -210,26 +212,61 @@
     margin: 5cqw 0 0.8cqw;
     font: 700 1em / 1.3 var(--bi-font-text);
   }
+  /* Der Stand ist eine Angabe und kein Knopf: ein Punkt und ein Wort unter dem Namen. */
   .stand {
-    display: inline-block;
-    margin-top: 4.5cqw;
-    padding: 0.1em 0.8em 0.15em;
-    border: 1.5px solid currentColor;
-    border-radius: 99px;
+    display: flex;
+    align-items: center;
+    gap: 0.55em;
+    margin: -1cqw 0 4cqw;
     font-size: 0.9em;
     font-weight: 600;
   }
-  .verweis { margin-top: 4cqw; }
-  .verweis a {
+  .stand::before {
+    content: '';
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  /* Unten steht ein einziger gefüllter Knopf. Gibt es Bilder, ist die Website daneben ein ruhiger Textlink. */
+  .verweis {
+    display: flex;
+    align-items: center;
+    gap: 1.1em;
+    min-height: max(44px, 12cqw);
+    margin-top: 4cqw;
+  }
+  .verweis a,
+  .ansehen {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
     padding: 0 1.2em;
+    border: 0;
     border-radius: 99px;
     background: #fff;
     color: var(--marke);
+    font: inherit;
     font-weight: 600;
     text-decoration: none;
+    cursor: pointer;
+  }
+  .ansehen + a {
+    gap: 0.35em;
+    padding: 0;
+    border-radius: 4px;
+    background: none;
+    color: #fff;
+  }
+  .ansehen + a::after {
+    content: '';
+    width: 0.8em;
+    aspect-ratio: 1;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23fff' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 10l8-8M4 2h6v6'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+  @media (hover: hover) {
+    .ansehen + a:hover { text-decoration: underline; text-underline-offset: 0.25em; }
   }
 
   /* Vorder- und Rückseite liegen Rücken an Rücken. */
@@ -252,26 +289,6 @@
     backface-visibility: hidden;
   }
   /* Ansehen: Die Bilder füllen die Karte, man wischt oder blättert. Der runde Knopf führt zurück zum Text. */
-  .ansehen {
-    min-height: 44px;
-    margin-left: 0.5em;
-    padding: 0 1.1em;
-    border: 1.5px solid #fff;
-    border-radius: 99px;
-    background: none;
-    color: #fff;
-    font: inherit;
-    font-weight: 600;
-    cursor: pointer;
-  }
-  /* Ohne Website ist «Ansehen» der einzige Knopf und sieht aus wie sonst «Website öffnen». */
-  .ansehen:only-child { margin-left: 0; border-color: #fff; background: #fff; color: var(--marke); }
-  /* Auf schmalen Karten steht «Ansehen» über «Website öffnen», damit nichts unter den runden Knopf gerät. */
-  @container (max-width: 335px) {
-    .verweis:has(.ansehen) { display: flex; flex-direction: column-reverse; align-items: flex-start; gap: 8px; }
-    .verweis .ansehen { margin-left: 0; }
-    .hinten:has(a + .ansehen) { padding-bottom: calc(6.5cqw + 2 * 44px + 8px + 3.5cqw); }
-  }
   .hinten.zeigt > :not(.blicke, .zurueck) { display: none; }
   .blicke {
     position: absolute;
