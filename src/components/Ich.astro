@@ -1,10 +1,11 @@
 ---
-// Die letzte Karte zeigt, wer dahintersteht. Aufbau wie bei den Projekten, als Pointe wandert das Abendlicht über die Wand, und die zwei Schwalben der Marke ziehen als Schatten vorbei.
+// Die letzte Karte zeigt, wer dahintersteht. Aufbau wie bei den Projekten. Als Pointe ziehen die zwei Schwalben aus dem Logo eine Runde.
 import { Image } from 'astro:assets';
-import licht from '../assets/karten/ich.webp';
-import schein from '../assets/karten/ich-licht.webp';
-import schwalbe from '../assets/karten/ich-schwalbe.webp';
-import wand from '../assets/karten/ich-wand.webp';
+import bild from '../assets/karten/ich.webp';
+import himmel from '../assets/karten/ich-himmel.webp';
+import koerper from '../assets/karten/ich-koerper.webp';
+import links from '../assets/karten/ich-fluegel-links.webp';
+import rechts from '../assets/karten/ich-fluegel-rechts.webp';
 import { texte } from '../inhalt/texte.js';
 
 const ich = texte.ich;
@@ -13,12 +14,17 @@ const ich = texte.ich;
 <li class="karte k-ich">
   <div class="dreher">
     <button type="button" class="vorn" aria-expanded="false" aria-controls="rueck-ich" aria-label={`${ich.name}: Karte wenden`}>
-      <Image class="foto" src={licht} alt={ich.foto} widths={[360, 480, 720, 1080]} sizes="(max-width: 600px) 92vw, (max-width: 980px) 46vw, 31vw" quality={66} loading="lazy" fetchpriority="low" decoding="async" />
+      <Image class="foto" src={bild} alt={ich.foto} widths={[360, 480, 720, 1080]} sizes="(max-width: 600px) 92vw, (max-width: 980px) 46vw, 31vw" quality={66} loading="lazy" fetchpriority="low" decoding="async" />
       <template class="vorrat">
         <span class="buehne" aria-hidden="true">
-          <Image class="flaeche" src={wand} alt="" width={720} quality={72} loading="eager" />
-          <Image class="flaeche schein" src={schein} alt="" width={720} quality={74} loading="eager" />
-          {[1, 2].map(() => <span class="flug"><Image src={schwalbe} alt="" width={320} quality={70} loading="eager" /></span>)}
+          <Image class="himmel" src={himmel} alt="" width={360} quality={80} loading="eager" />
+          {[1, 2].map(() => (
+            <span class="flug"><span class="schwalbe">
+              <Image class="fluegel" src={rechts} alt="" width={480} quality={80} loading="eager" />
+              <Image class="fluegel" src={links} alt="" width={480} quality={80} loading="eager" />
+              <Image src={koerper} alt="" width={480} quality={80} loading="eager" />
+            </span></span>
+          ))}
         </span>
       </template>
       <span class="logo wort" aria-hidden="true">{ich.name}</span>
